@@ -15,6 +15,9 @@
   --phc-orange-text: #b84a0c; /* Brand palette; CSS variable --phc-orange-text in tokens.css for web pages. Orange text and product labels on white or phc-white; lockup subtitles. */
   --phc-product-suite: #b8d430; /* = phc-green. Brand palette; CSS variable --phc-product-suite in tokens.css for web pages. Product colour of the PH-Composer suite (BR-D14). */
   --phc-product-sketchup: #f2691e; /* = phc-orange. Brand palette; CSS variable --phc-product-sketchup in tokens.css for web pages. Product colour of PH-Composer for SketchUp (BR-D14). */
+  --phc-blue: #2d7dd2; /* Brand palette; CSS variable --phc-blue in tokens.css for web pages. Architectural cerulean blue accent for the REVIVE product module; distinct from Phius teal and navy. */
+  --phc-blue-text: #1f5fa3; /* Brand palette; CSS variable --phc-blue-text in tokens.css for web pages. Blue text and product labels on white or phc-white; REVIVE lockup subtitle. */
+  --phc-product-revive: #2d7dd2; /* = phc-blue. Brand palette; CSS variable --phc-product-revive in tokens.css for web pages. Product colour of PH-Composer REVIVE. */
   --phc-surface: #ffffff; /* Brand palette; CSS variable --phc-surface in tokens.css for web pages. Cards and raised panels on web pages. */
   --phc-surface-tinted: #f6f3ec; /* = phc-white. Brand palette; CSS variable --phc-surface-tinted in tokens.css for web pages. Web page ground. */
   --phc-border: #d8d2c6; /* Brand palette; CSS variable --phc-border in tokens.css for web pages. Rules and card borders on web pages (warm; the panel uses line). */

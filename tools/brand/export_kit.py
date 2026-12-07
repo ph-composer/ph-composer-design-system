@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import floorplan_mark
 import lift_mark
 from palette import (
+    BLUE_TEXT,
     ESPRESSO,
     INK_MUTED,
     MAPLE,
@@ -96,6 +97,12 @@ def export_pngs(variants: dict[str, tuple[str, str]]) -> None:
         "mark-mono-dark",
         "mark-sketchup",
         "mark-sketchup-dark",
+        "mark-revive",
+        "mark-revive-dark",
+        "mark-docs",
+        "mark-docs-dark",
+        "mark-design",
+        "mark-design-dark",
     ):
         view_box, body = variants[base]
         for size in PNG_SIZES:
@@ -120,6 +127,12 @@ def export_pdfs(variants: dict[str, tuple[str, str]]) -> None:
         "mark-mono-dark",
         "mark-sketchup",
         "mark-sketchup-dark",
+        "mark-revive",
+        "mark-revive-dark",
+        "mark-docs",
+        "mark-docs-dark",
+        "mark-design",
+        "mark-design-dark",
         "crane",
     ):
         view_box, body = variants[base]
@@ -221,6 +234,12 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
     suite_dark_vb, suite_dark_body = variants["mark-dark"]
     skp_vb, skp_body = variants["mark-sketchup"]
     skp_dark_vb, skp_dark_body = variants["mark-sketchup-dark"]
+    revive_vb, revive_body = variants["mark-revive"]
+    revive_dark_vb, revive_dark_body = variants["mark-revive-dark"]
+    docs_vb, docs_body = variants["mark-docs"]
+    docs_dark_vb, docs_dark_body = variants["mark-docs-dark"]
+    design_vb, design_body = variants["mark-design"]
+    design_dark_vb, design_dark_body = variants["mark-design-dark"]
 
     lockups = (
         (
@@ -244,6 +263,60 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
         (
             "lockup-sketchup-stacked",
             lockup_stacked_svg(skp_vb, skp_body, subtitle="for SketchUp"),
+            240,
+            196,
+        ),
+        (
+            "lockup-revive-horizontal",
+            lockup_horizontal_svg(
+                revive_vb, revive_body, subtitle="REVIVE", subtitle_colour=BLUE_TEXT
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-revive-stacked",
+            lockup_stacked_svg(
+                revive_vb, revive_body, subtitle="REVIVE", subtitle_colour=BLUE_TEXT
+            ),
+            240,
+            196,
+        ),
+        (
+            "lockup-docs-horizontal",
+            lockup_horizontal_svg(
+                docs_vb, docs_body, subtitle="Docs", subtitle_colour=INK_MUTED
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-docs-stacked",
+            lockup_stacked_svg(
+                docs_vb, docs_body, subtitle="Docs", subtitle_colour=INK_MUTED
+            ),
+            240,
+            196,
+        ),
+        (
+            "lockup-design-horizontal",
+            lockup_horizontal_svg(
+                design_vb,
+                design_body,
+                subtitle="Design System",
+                subtitle_colour=INK_MUTED,
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-design-stacked",
+            lockup_stacked_svg(
+                design_vb,
+                design_body,
+                subtitle="Design System",
+                subtitle_colour=INK_MUTED,
+            ),
             240,
             196,
         ),
@@ -281,6 +354,78 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
                 skp_dark_vb,
                 skp_dark_body,
                 subtitle="for SketchUp",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            240,
+            196,
+        ),
+        (
+            "lockup-revive-horizontal-dark",
+            lockup_horizontal_svg(
+                revive_dark_vb,
+                revive_dark_body,
+                subtitle="REVIVE",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-revive-stacked-dark",
+            lockup_stacked_svg(
+                revive_dark_vb,
+                revive_dark_body,
+                subtitle="REVIVE",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            240,
+            196,
+        ),
+        (
+            "lockup-docs-horizontal-dark",
+            lockup_horizontal_svg(
+                docs_dark_vb,
+                docs_dark_body,
+                subtitle="Docs",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-docs-stacked-dark",
+            lockup_stacked_svg(
+                docs_dark_vb,
+                docs_dark_body,
+                subtitle="Docs",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            240,
+            196,
+        ),
+        (
+            "lockup-design-horizontal-dark",
+            lockup_horizontal_svg(
+                design_dark_vb,
+                design_dark_body,
+                subtitle="Design System",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-design-stacked-dark",
+            lockup_stacked_svg(
+                design_dark_vb,
+                design_dark_body,
+                subtitle="Design System",
                 subtitle_colour=MAPLE,
                 wordmark_colour=WARM_WHITE,
             ),

@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from palette import ESPRESSO, GREEN, MAPLE, MONO_INK, ORANGE, WARM_WHITE
+from palette import BLUE, ESPRESSO, GREEN, MAPLE, MONO_INK, ORANGE, WARM_WHITE
 
 CURRENT = "currentColor"
 
@@ -31,6 +31,7 @@ VIEW_BOX = "0 0 64 64"
 
 DEFAULT_PRODUCTS: dict[str, str] = {
     "sketchup": ORANGE,
+    "revive": BLUE,
 }
 
 HEX_COLOUR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -89,6 +90,47 @@ def floorplan_mark(
     return VIEW_BOX, body
 
 
+def docs_mark(
+    espresso: str = ESPRESSO,
+    maple: str = MAPLE,
+    heading: str = GREEN,
+    line_ink: str = WARM_WHITE,
+) -> tuple[str, str]:
+    """Return `(viewBox, svg_body)` for the Open Floorplan docs variant."""
+    body = "\n".join(
+        (
+            f'<path d="{WALL_A_PATH}" fill="{espresso}"/>',
+            f'<path d="{WALL_B_PATH}" fill="{maple}"/>',
+            f'<rect x="42" y="40" width="12" height="14" rx="2.5" fill="{espresso}"/>',
+            f'<rect x="44.5" y="43" width="7" height="1.6" rx="0.8" fill="{heading}"/>',
+            f'<rect x="44.5" y="46.2" width="7" height="1.5" rx="0.75" fill="{line_ink}"/>',
+            f'<rect x="44.5" y="49.3" width="4.8" height="1.5" rx="0.75" fill="{line_ink}"/>',
+        )
+    )
+    return VIEW_BOX, body
+
+
+def design_mark(
+    espresso: str = ESPRESSO,
+    maple: str = MAPLE,
+    green: str = GREEN,
+    orange: str = ORANGE,
+    blue: str = BLUE,
+) -> tuple[str, str]:
+    """Return `(viewBox, svg_body)` for the Open Floorplan design-system variant."""
+    body = "\n".join(
+        (
+            f'<path d="{WALL_A_PATH}" fill="{espresso}"/>',
+            f'<path d="{WALL_B_PATH}" fill="{maple}"/>',
+            f'<rect x="42" y="40" width="5.2" height="6.2" rx="1.2" fill="{green}"/>',
+            f'<rect x="48.8" y="40" width="5.2" height="6.2" rx="1.2" fill="{orange}"/>',
+            f'<rect x="42" y="47.8" width="5.2" height="6.2" rx="1.2" fill="{blue}"/>',
+            f'<rect x="48.8" y="47.8" width="5.2" height="6.2" rx="1.2" fill="{espresso}"/>',
+        )
+    )
+    return VIEW_BOX, body
+
+
 def format_svg(view_box: str, body: str, size: int | None = None) -> str:
     """Format one standalone SVG document."""
     dims = "" if size is None else f' width="{size}" height="{size}"'
@@ -110,6 +152,18 @@ def build_variants(products: dict[str, str]) -> dict[str, tuple[str, str]]:
             accent=WARM_WHITE, espresso=WARM_WHITE, maple=WARM_WHITE
         ),
         "mark-product": floorplan_mark(accent=CURRENT, espresso=ESPRESSO, maple=MAPLE),
+        "mark-docs": docs_mark(
+            espresso=ESPRESSO, maple=MAPLE, heading=GREEN, line_ink=WARM_WHITE
+        ),
+        "mark-docs-dark": docs_mark(
+            espresso=WARM_WHITE, maple=MAPLE, heading=GREEN, line_ink=ESPRESSO
+        ),
+        "mark-design": design_mark(
+            espresso=ESPRESSO, maple=MAPLE, green=GREEN, orange=ORANGE, blue=BLUE
+        ),
+        "mark-design-dark": design_mark(
+            espresso=WARM_WHITE, maple=MAPLE, green=GREEN, orange=ORANGE, blue=BLUE
+        ),
     }
     for name, colour in products.items():
         variants[f"mark-{name}"] = floorplan_mark(

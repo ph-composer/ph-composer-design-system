@@ -2,7 +2,7 @@
 
 Writes every file under [`design-system/assets/`](../../design-system/assets/). The usage rules and the asset inventory are in [design-system/brand.md](../../design-system/brand.md).
 
-- `floorplan_mark.py`: zero-dependency, deterministic SVG generator for the Open Floorplan mark (`mark`, `mark-dark`, `mark-mono`, `mark-mono-dark`, `mark-product`, `mark-sketchup`, `mark-sketchup-dark`).
+- `floorplan_mark.py`: zero-dependency, deterministic SVG generator for the Open Floorplan mark (`mark`, `mark-dark`, `mark-mono`, `mark-mono-dark`, `mark-product`, `mark-sketchup`, `mark-sketchup-dark`, `mark-revive`, `mark-revive-dark`, `mark-docs`, `mark-docs-dark`, `mark-design`, `mark-design-dark`).
 - `lift_mark.py`: kept for the alpha `crane` illustration.
 - `export_kit.py`: exports the SVGs, PNGs (16 to 1024 px), 128 pt vector PDFs, SketchUp toolbar icons, light and dark lockups (SVG and 1x/2x/4x PNG), web favicons, the 1200×630 social preview and the branded QR codes.
 - `palette.py`: reads the brand colours from [design-system/tokens.json](../../design-system/tokens.json). No colour is defined in the generator itself; change a brand colour in tokens.json, then re-export. Only the crane's illustration shades (`SHADE`, `GLASS` in `lift_mark.py`) are local.
