@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write index.html, the public gallery of the PH-Composer design system.
 
-Run from the repository root after any change under design-system/ or brand/:
+Run from the repository root after any change under design-system/:
 
     python3 tools/build_gallery.py
 
@@ -13,10 +13,13 @@ gallery does. It runs no PH-Composer code. Standard library only.
 
 from __future__ import annotations
 
-import html
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_tokens import resolved
 
 ROOT = Path(__file__).resolve().parent.parent
 SYSTEM = ROOT / "design-system"
@@ -52,14 +55,24 @@ def main() -> None:
     folders = sorted(p for p in COMPONENTS.iterdir() if (p / "preview.html").exists())
     cards = [card(p) for p in folders if p.name != "Cover"]
     cards.sort(key=lambda c: (c["group"], c["name"]))
-    cover = card(COMPONENTS / "Cover") if (COMPONENTS / "Cover" / "preview.html").exists() else None
+    cover = (
+        card(COMPONENTS / "Cover")
+        if (COMPONENTS / "Cover" / "preview.html").exists()
+        else None
+    )
     tokens = json.loads((SYSTEM / "tokens.json").read_text(encoding="utf-8"))
+    values = resolved(tokens)
     colours = [
-        {"name": t["name"], "value": t["value"] if isinstance(t["value"], str) else next(iter(t["value"].values())), "usage": t.get("usage", "")}
-        for t in tokens.get("color", {}).get("tokens", [])
+        {"name": n, "value": v[1], "alias": v[2] or "", "usage": usage}
+        for n, v, usage in (
+            (t["name"], values[t["name"]], t.get("usage", ""))
+            for t in tokens.get("color", {}).get("tokens", [])
+        )
     ]
     template = (ROOT / "tools" / "gallery.template.html").read_text(encoding="utf-8")
-    data = json.dumps({"cover": cover, "cards": cards, "colours": colours}, ensure_ascii=False)
+    data = json.dumps(
+        {"cover": cover, "cards": cards, "colours": colours}, ensure_ascii=False
+    )
     page = template.replace("/*__DATA__*/null", data.replace("</", "<\\/"))
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     print(f"index.html: {len(cards)} components, {len(colours)} colour tokens")

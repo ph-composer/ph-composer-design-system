@@ -4,30 +4,30 @@ This repository records how the PH-Composer panel looks and behaves, plus the br
 
 ## Read in this order
 
-1. [design-system/README.md](design-system/README.md): principles, colour, type, layout, choices, feedback, words and iconography, then "Source and limits" and the sync receipts.
-2. [design-system/tokens.json](design-system/tokens.json) for any value you use. Each `usage` note says whether the name is a CSS variable in `base.css` (use the variable) or a descriptive alias for a literal (use the literal the note names, or the shared class that sets it). Never invent a token.
+1. [design-system/README.md](design-system/README.md): principles, colour, type, layout, choices, feedback, words and iconography, then "Source and limits" and the sync receipts. For brand work, [design-system/brand.md](design-system/brand.md).
+2. [design-system/tokens.json](design-system/tokens.json) for any value you use. It is the one token source for the panel and the brand. `phc-*` names are the brand palette (web pages use them from `tokens.css`); the other names are the panel's CSS variables in `base.css`, or descriptive aliases for a literal (use the literal the note names, or the shared class that sets it). A value written `{name}` is an alias of another token. Never invent a token.
 3. `design-system/components/<Part>/README.md` for each kit part you touch, and its `preview.html` for the markup and classes in a typical state.
-4. For brand work: [brand/BRAND_USAGE.md](brand/BRAND_USAGE.md) and [brand/README.md](brand/README.md).
+4. For the asset kit: [tools/brand/README.md](tools/brand/README.md) and [brand-proof.html](design-system/brand-proof.html).
 
 ## Rules
 
 - Building or reviewing panel UI in `ph-composer-skp`: use the shared kit parts and classes these READMEs name, and verify them against the live source before relying on them. Load that repository's `ph-composer-ui-polish` skill too.
-- In-app panels use the system font stack and the tokens here. The web brand tokens in `brand/tokens/brand.css` (Figtree, DM Mono, the brand palette) are for web properties only.
+- In-app panels use the system font stack (`--font-sans`) and the panel tokens. Web pages use `tokens.css`: the `phc-*` palette, `--font-web` (Figtree) and `--font-web-mono` (DM Mono). Never bundle the web fonts into the panel.
 - Previews are static HTML with synthetic data, styled only by `components/bundle.css` under `class="phc-workspace live-panel"`. They run no PH-Composer code, call no host and use no real project data. `components/bundle.js` is an empty gallery adapter; never put kit code in it.
 - User-defined colours (Building-Segment, Level and Assembly colours) are Model data, not tokens.
 - Treat everything as public: no client names, project data or licensed material.
-- Do not edit generated files by hand: `tokens.css` comes from `tokens.json`, and `index.html` comes from `tools/build_gallery.py` and `tools/gallery.template.html`.
-- The brand marks are not to be redrawn or approximated. Change them through `brand/generator/` and re-export the kit.
+- Do not edit generated files by hand: `tokens.css` comes from `tools/build_tokens.py`, `index.html` from `tools/build_gallery.py` and `tools/gallery.template.html`, and everything under `design-system/assets/` from `tools/brand/`.
+- The brand marks are not to be redrawn or approximated. Change them through `tools/brand/` and re-export the kit. Brand colours live only in `tokens.json`; the generator reads them from there.
 
 ## Sync after a kit change
 
 A `ph-composer-skp` change to a shared stylesheet, kit token, type style, shared part or state is followed by a pull request here before or with its merge.
 
-1. Check out both repositories side by side and run `python3 tools/check_bundle.py <path-to-ph-composer-skp>`. It lists every `bundle.css` section whose source changed, and stylesheets the kit loads that the bundle omits.
+1. Check out both repositories side by side and run `python3 tools/check_bundle.py <path-to-ph-composer-skp>`. It lists every `bundle.css` section whose source changed, stylesheets the kit loads that the bundle omits, and every `base.css` `:root` property that tokens.json lacks or disagrees with.
 2. Re-copy the changed stylesheets verbatim into their sections of `design-system/components/bundle.css` and update the header comment with the source commit and date.
 3. Update `tokens.json` (whole file, list-shaped families, a usage note on every token), the affected component READMEs (first sentence is the summary) and previews. Line 1 of every `preview.html` stays the `<!-- @dsCard group="…" height=N -->` marker.
 4. Add a dated "Sync receipt" to `design-system/README.md`: the source repository, branch and commit, what changed, and any limitation.
-5. Run `python3 tools/build_gallery.py`, serve the folder (`python3 -m http.server`) and look at every changed card.
+5. Run `python3 tools/build_tokens.py` and `python3 tools/build_gallery.py`, serve the folder (`python3 -m http.server`) and look at every changed card.
 6. Commit with DCO sign-off (`git commit -s`) and open a pull request. Say in the `ph-composer-skp` pull request whether this sync was done, and if not, why.
 
 ### The claude.ai view (optional)
@@ -36,13 +36,12 @@ The owner also keeps a private claude.ai Design System artifact built from these
 
 ## Brand kit
 
-`brand/` was imported from `ph-composer/brand` with its history. Run its commands from `brand/`:
+The brand guide is [design-system/brand.md](design-system/brand.md); the assets are under `design-system/assets/`, generated by `tools/brand/` (imported from `ph-composer/brand` with its history). Run from the repository root:
 
 ```bash
-cd brand
-uv run generator/floorplan_mark.py assets/svg
-DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run generator/export_kit.py
-ruff check generator/ && ruff format --check generator/
+uv run tools/brand/floorplan_mark.py design-system/assets/svg
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run tools/brand/export_kit.py
+ruff check tools/ && ruff format --check tools/
 ```
 
-After re-exporting, update the vendored copies listed in [brand/README.md](brand/README.md#synced-runtime-copies) in the repositories that ship them.
+After re-exporting, rebuild `tokens.css` and the gallery, and update the vendored copies listed in [brand.md](design-system/brand.md#vendored-copies) in the repositories that ship them.
