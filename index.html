@@ -22,11 +22,13 @@
     .ground-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
     .ground {
       border: 1px solid var(--phc-border);
-      border-radius: 10px;
+      border-radius: 0;
       padding: 20px 24px;
     }
     .ground.white { background: #ffffff; }
     .ground.tinted { background: #f6f3ec; }
+    .ground.skp { background: #f3f3f7; }
+    .ground.dark { background: #33261d; color: #f6f3ec; border-color: #33261d; }
     .ground-label {
       font-family: var(--phc-font-mono);
       font-size: 12px;
@@ -34,6 +36,8 @@
       margin-bottom: 14px;
       display: block;
     }
+    .ground.dark .ground-label,
+    .ground.dark code { color: #d6cec5; }
     .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; }
     .cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .cell img { display: block; image-rendering: auto; }
@@ -41,22 +45,21 @@
     .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
     .swatch {
       border: 1px solid var(--phc-border);
-      border-radius: 8px;
+      border-radius: 0;
       background: #ffffff;
       padding: 10px;
     }
-    .swatch-chip { height: 56px; border-radius: 6px; border: 1px solid rgba(51, 38, 29, 0.12); margin-bottom: 8px; }
+    .swatch-chip { height: 56px; border-radius: 0; border: 1px solid rgba(51, 38, 29, 0.12); margin-bottom: 8px; }
     .swatch strong { display: block; font-size: 13px; }
     .swatch code { font-family: var(--phc-font-mono); font-size: 12px; color: var(--phc-ink-muted); }
-    .social-preview { max-width: 600px; width: 100%; height: auto; border: 1px solid var(--phc-border); border-radius: 8px; }
+    .social-preview { max-width: 600px; width: 100%; height: auto; border: 1px solid var(--phc-border); border-radius: 0; }
   </style>
 </head>
 <body>
   <h1>PH-Composer Brand Proof Sheet</h1>
   <p class="lead">
-    Every exported mark, pixel size (16 px to 512 px; 16 and 24 px use the windowless plain variant),
-    wordmark lockup, SketchUp toolbar icon, favicon, and social preview card on both
-    <code>#ffffff</code> and <code>#f6f3ec</code> grounds.
+    Open Floorplan mark at actual pixel sizes (16 px to 128 px), true 1-color solid silhouette,
+    dark-ground lockup, wordmark lockups, SketchUp toolbar icon, favicon, QR codes, and social preview card.
   </p>
 
   <h2>1. Palette</h2>
@@ -65,56 +68,76 @@
     <div class="swatch"><div class="swatch-chip" style="background:#d9a66b"></div><strong>Maple</strong><code>#d9a66b</code></div>
     <div class="swatch"><div class="swatch-chip" style="background:#c68a4e"></div><strong>Deep maple</strong><code>#c68a4e</code></div>
     <div class="swatch"><div class="swatch-chip" style="background:#b8d430"></div><strong>Green (Suite)</strong><code>#b8d430</code></div>
-    <div class="swatch"><div class="swatch-chip" style="background:#f2691e"></div><strong>Orange (SketchUp)</strong><code>#f2691e</code></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#f2691e"></div><strong>Orange (Alt)</strong><code>#f2691e</code></div>
     <div class="swatch"><div class="swatch-chip" style="background:#c8500e"></div><strong>Orange button</strong><code>#c8500e</code></div>
     <div class="swatch"><div class="swatch-chip" style="background:#b84a0c"></div><strong>Orange text</strong><code>#b84a0c</code></div>
     <div class="swatch"><div class="swatch-chip" style="background:#33261d"></div><strong>Espresso</strong><code>#33261d</code></div>
   </div>
 
-  <h2>2. Suite mark (green #b8d430) at actual pixel sizes</h2>
+  <h2>2. Suite mark (green #b8d430) across 4 grounds</h2>
   <div class="ground-grid">
     <div class="ground white">
       <span class="ground-label">Ground: #ffffff</span>
       <div class="row">
-        <div class="cell"><img src="assets/png/lift-16.png" width="16" height="16" alt="16px"><code>16px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-24.png" width="24" height="24" alt="24px"><code>24px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
-        <div class="cell"><img src="assets/png/lift-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
-        <div class="cell"><img src="assets/png/lift-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+        <div class="cell"><img src="assets/png/mark-16.png" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/png/mark-24.png" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/png/mark-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/png/mark-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/png/mark-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
       </div>
     </div>
     <div class="ground tinted">
       <span class="ground-label">Ground: #f6f3ec</span>
       <div class="row">
-        <div class="cell"><img src="assets/png/lift-16.png" width="16" height="16" alt="16px"><code>16px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-24.png" width="24" height="24" alt="24px"><code>24px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
-        <div class="cell"><img src="assets/png/lift-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
-        <div class="cell"><img src="assets/png/lift-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+        <div class="cell"><img src="assets/png/mark-16.png" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/png/mark-24.png" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/png/mark-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/png/mark-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/png/mark-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+      </div>
+    </div>
+    <div class="ground skp">
+      <span class="ground-label">Ground: #f3f3f7 (SketchUp grey)</span>
+      <div class="row">
+        <div class="cell"><img src="assets/png/mark-16.png" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/png/mark-24.png" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/png/mark-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/png/mark-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/png/mark-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+      </div>
+    </div>
+    <div class="ground dark">
+      <span class="ground-label">Ground: #33261d (mark-dark.svg)</span>
+      <div class="row">
+        <div class="cell"><img src="assets/svg/mark-dark.svg" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/svg/mark-dark.svg" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/svg/mark-dark.svg" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/svg/mark-dark.svg" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/svg/mark-dark.svg" width="128" height="128" alt="128px"><code>128px</code></div>
       </div>
     </div>
   </div>
 
-  <h2>3. SketchUp product mark (orange #f2691e) at actual pixel sizes</h2>
+  <h2>3. True 1-color solid (BR-O2) &amp; orange product variant</h2>
   <div class="ground-grid">
     <div class="ground white">
-      <span class="ground-label">Ground: #ffffff</span>
+      <span class="ground-label">True 1-Color Solid (mark-mono) on #ffffff</span>
       <div class="row">
-        <div class="cell"><img src="assets/png/lift-sketchup-16.png" width="16" height="16" alt="16px"><code>16px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-24.png" width="24" height="24" alt="24px"><code>24px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+        <div class="cell"><img src="assets/png/mark-mono-16.png" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/png/mark-mono-24.png" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/png/mark-mono-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/png/mark-mono-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/png/mark-mono-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
       </div>
     </div>
     <div class="ground tinted">
-      <span class="ground-label">Ground: #f6f3ec</span>
+      <span class="ground-label">Alternate Orange Product (mark-sketchup) on #f6f3ec</span>
       <div class="row">
-        <div class="cell"><img src="assets/png/lift-sketchup-16.png" width="16" height="16" alt="16px"><code>16px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-24.png" width="24" height="24" alt="24px"><code>24px plain</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
-        <div class="cell"><img src="assets/png/lift-sketchup-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
+        <div class="cell"><img src="assets/png/mark-sketchup-16.png" width="16" height="16" alt="16px"><code>16px</code></div>
+        <div class="cell"><img src="assets/png/mark-sketchup-24.png" width="24" height="24" alt="24px"><code>24px</code></div>
+        <div class="cell"><img src="assets/png/mark-sketchup-32.png" width="32" height="32" alt="32px"><code>32px</code></div>
+        <div class="cell"><img src="assets/png/mark-sketchup-64.png" width="64" height="64" alt="64px"><code>64px</code></div>
+        <div class="cell"><img src="assets/png/mark-sketchup-128.png" width="128" height="128" alt="128px"><code>128px</code></div>
       </div>
     </div>
   </div>
@@ -145,14 +168,15 @@
     </div>
   </div>
 
-  <h2>5. Crane splash, favicons, and 1200x630 social preview</h2>
+  <h2>5. Alpha crane splash, favicons, QR codes, and 1200x630 social preview</h2>
   <div class="ground-grid">
     <div class="ground tinted">
-      <span class="ground-label">Crane splash + favicons on #f6f3ec</span>
+      <span class="ground-label">Alpha crane + favicons + QR on #f6f3ec</span>
       <div class="row">
-        <div class="cell"><img src="assets/svg/crane.svg" width="220" height="220" alt="Crane SVG"><code>crane.svg</code></div>
+        <div class="cell"><img src="assets/svg/crane.svg" width="180" height="180" alt="Crane SVG"><code>crane.svg (alpha)</code></div>
         <div class="cell"><img src="assets/web/favicon.svg" width="32" height="32" alt="Favicon SVG"><code>favicon.svg</code></div>
-        <div class="cell"><img src="assets/web/apple-touch-icon.png" width="90" height="90" alt="Apple touch icon"><code>apple-touch-icon (180px @ 0.5x)</code></div>
+        <div class="cell"><img src="assets/web/apple-touch-icon.png" width="90" height="90" alt="Apple touch icon"><code>apple-touch-icon</code></div>
+        <div class="cell"><img src="assets/qr/qr-ph-composer-brand.png" width="120" height="120" alt="Branded QR"><code>qr-brand</code></div>
       </div>
     </div>
     <div class="ground white">
