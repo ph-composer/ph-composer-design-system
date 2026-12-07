@@ -1,0 +1,122 @@
+/* PH-Composer Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --interaction-highlight: #075360; /* CSS variable --interaction-highlight in base.css :root. Selection and interaction: pressed controls, the active tab, selected rows and drawing elements, primary buttons (through --accent in .phc-workspace). White text on it. */
+  --interaction-highlight-hover: #064550; /* CSS variable --interaction-highlight-hover in base.css :root. Hover and focus fill of a primary or pressed control. */
+  --interaction-highlight-tint: #07536014; /* CSS variable --interaction-highlight-tint in base.css :root. Fill under a chosen setting, a hovered button or menu item, a selected drawing element. Text stays ink or interaction-highlight. */
+  --interaction-highlight-soft: #e5effb; /* CSS variable --interaction-highlight-soft in base.css :root. Fill of a checked table row (tr.is-checked td, table.css). */
+  --interaction-highlight-outline: #07536040; /* CSS variable --interaction-highlight-outline in base.css :root. Outline of a list row under the pointer. */
+  --row-hover-wash: #0753600d; /* CSS variable --row-hover-wash in base.css :root. Laid over every cell of the row under the pointer, on top of white, a flag, a check or a chip; never a single-cell tint. */
+  --drawing-highlight: #bf5560; /* CSS variable --drawing-highlight in base.css :root. Pointer and keyboard focus inside a drawing: hover outlines, insertion previews, drop targets. Never selection. */
+  --drawing-highlight-hover: #a53f52; /* CSS variable --drawing-highlight-hover in base.css :root. A drawing control under the pointer. */
+  --drawing-highlight-tint: #bf556014; /* CSS variable --drawing-highlight-tint in base.css :root. Fill of a hovered drawing region. */
+  --drawing-highlight-halo: #bf556033; /* CSS variable --drawing-highlight-halo in base.css :root. Halo behind a hovered or focused drawing target. */
+  --ink: #132a2b; /* CSS variable --ink in base.css :root. Text of notices, dialogs and headings outside the workspace. The workspace's own text is workspace-text. */
+  --workspace-text: #1e2931; /* Descriptive alias: no CSS variable; literal color: #1e2931 in base.css .phc-workspace. Default text of the live workspace, its bubbles and form fields. */
+  --muted: #67747c; /* CSS variable --muted, as re-scoped by .phc-workspace (base.css :root holds #5e6e6c for the standalone page). Counts, captions, hints, unit labels. */
+  --muted-strong: #53676e; /* CSS variable --muted-strong in base.css :root. Row icons, header actions, disclosure chevrons and inactive subtab labels. */
+  --paper: #ffffff; /* CSS variable --paper, as repainted by .live-panel (base.css :root holds #f4f1e9 for the standalone shell). The panel's ground. */
+  --surface: #ffffff; /* CSS variable --surface in base.css :root. Opaque backing for sticky table columns and the floating selection bar. */
+  --line: #dce2e5; /* CSS variable --line, as re-scoped by .phc-workspace (base.css :root holds #d7d2c6). Hairline rules and resting control borders. */
+  --table-rule: #eef1f3; /* Descriptive alias: no CSS variable; literal #eef1f3 in table.css. The hairline under each table row; the header takes #dfe5e8 below and #e8edef between columns and bands. */
+  --table-header-fill: #f7f9fa; /* Descriptive alias: no CSS variable; literal #f7f9fa in table.css th. Fill of the sticky column header. */
+  --tree-heading-fill: #f5f8f9; /* Descriptive alias: no CSS variable; literal #f5f8f9 in table.css .is-tree tr.tier-0. Fill of a tree table's group heading row, bold, with a #d3dce0 rule above. */
+  --neutral-chip-fill: #edf1f2; /* Descriptive alias: no CSS variable; literal var(--category-fill, #edf1f2) in table.css and base.css. Fill of a choice chip whose value has no colour of its own (Level Not set, an Assembly without a colour, a toolbar choice pill). */
+  --disabled-ink: #7b858c; /* Descriptive alias: no CSS variable; literal #7b858c in base.css .phc-workspace :disabled. Text of a disabled control, on #f5f7f8 (#e9edef for a disabled primary). */
+  --tooltip-surface: #233c43; /* Descriptive alias: no CSS variable; literal #233c43 in overlay.css .row-tooltip. Fill of the app tooltip; white 12px text on it. */
+  --warning-ink: #785400; /* CSS variable --warning-ink in base.css :root. Text and glyph of something unfinished or refused: a missing choice's ?, a blocked export line, a row marker. */
+  --warning-surface: #fff0c2; /* CSS variable --warning-surface in base.css :root. Fill of a flagged cell (td.is-flagged). */
+  --warning-surface-alt: #ffe6a0; /* CSS variable --warning-surface-alt in base.css :root. Fill of the ? chip inside a flagged cell, and the second amber of a zebra of flagged rows. */
+  --warning-border: #d8b45c; /* CSS variable --warning-border in base.css :root. Border of a warning notice. */
+  --error-surface: #fff0ed; /* CSS variable --error-surface in base.css :root. Fill of an error notice, a cell error and a hovered delete icon. */
+  --red: #a43a2d; /* CSS variable --red in base.css :root. Destructive actions, invalid entries and failed requests. */
+  --chip-wall: #f9eccc; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Wall chip; ink text on it. */
+  --chip-roof-ceiling: #dec2c2; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Roof or ceiling chip; ink text on it. */
+  --chip-floor: #dedede; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Floor chip; ink text on it. */
+  --chip-air-boundary: #fffff1; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Air boundary chip; ink text on it. */
+  --chip-outdoors: #cdecff; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Outdoors chip; ink text on it. */
+  --chip-ground: #e8d2bd; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Ground chip; ink text on it. */
+  --chip-to-neighbour: #ffdede; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the To neighbour (Adiabatic) chip; ink text on it. */
+  --chip-surface: #bddebd; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Surface chip; ink text on it. */
+  --chip-attached-zone: #fffff1; /* Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Attached zone chip; ink text on it. */
+  --shadow-notice: 0 8px 24px #1e293126; /* Floating notice (overlay.css). */
+  --shadow-bubble: 0 5px 22px #22343c26; /* Anchored bubble, action menu and column menu (overlay.css). */
+  --shadow-selection-bar: 0 6px 24px #0b1f2626, 0 1px 3px #0b1f261a; /* Floating selection bar (overlay.css). */
+  --shadow-tooltip: 0 2px 8px #00000022; /* App tooltip (overlay.css .row-tooltip, written #0002). */
+}
+:root {
+  --page-gutter: 20px; /* CSS variable --page-gutter in base.css :root; 8px under 500 wide. The one horizontal inset every pane shares with the tab row. */
+  --gap-control: 8px; /* Descriptive alias: no CSS variable; read from base.css and zones.css. Between controls in a row and between header actions. */
+  --gap-tight: 4px; /* Descriptive alias: no CSS variable; read from base.css and table.css. Between icons in a tool group and between header actions. */
+  --row-height: 34px; /* Descriptive alias: no CSS variable; read from table.css. A table row: a hairline under it. */
+  --header-label-band: 34px; /* Descriptive alias: no CSS variable; read from table.css .phc-header-label-row. Upper band of a column header with actions: the label, with a hairline under it. */
+  --header-action-band: 28px; /* Descriptive alias: no CSS variable; read from table.css .phc-header-actions. Lower band of a column header: its 24px actions. Every column reserves it (62px header in all). */
+  --field-height: 30px; /* Descriptive alias: no CSS variable; read from base.css .phc-workspace button, input, select. Minimum height of workspace buttons, fields and selects. */
+  --control-height: 28px; /* Descriptive alias: no CSS variable; read from base.css, overlay.css, library.css. Compact controls: toolbar choice pills, library rows, row icons, the selection-bar clear. */
+  --chip-height: 24px; /* Descriptive alias: no CSS variable; read from table.css. An editable or read-only choice chip inside a table cell, and a header action button. */
+  --icon-button: 32px; /* Descriptive alias: no CSS variable; read from base.css .phc-icon-button. The shared icon button. */
+  --inspector-width: 264px; /* Descriptive alias: no CSS variable; read from shell.css and library.css. A generic inspector column beside a work surface, and the library sidebar. Zones / Faces has none. */
+  --radius-sm: 3px; /* Swatches, row markers, palette buttons. */
+  --radius-md: 4px; /* Buttons, fields, cell errors, the app tooltip. */
+  --radius-lg: 6px; /* Floating notices, header toolbars, the table mount. */
+  --radius-xl: 8px; /* Dialogs. Anchored bubbles and column menus take 9px. */
+  --radius-bar: 10px; /* The floating selection bar and the colour picker. */
+  --radius-chip: 12px; /* Table choice chips, 24px high, editable or read only. */
+  --radius-pill: 14px; /* Toolbar choice pills, 28px high. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-page-title: 600 20px/24px var(--font-sans); /* The one title of a pane (.phc-heading h1); 17px under 500 wide. Dialog h2 also takes 20px. */
+  --text-section-title: 600 15px/20px var(--font-sans); /* Default h2 and h3 (base.css): inspector headings. */
+  --text-body: 400 14px/20px var(--font-sans); /* Standalone page body (base.css body), outside the live workspace. */
+  --text-workspace: 400 13px/18px var(--font-sans); /* The live workspace's type (.phc-workspace font: 13px): controls, table cells, notices, the selection-bar count (600). Line height here is descriptive; the CSS sets none. */
+  --text-control: 400 12px/16px var(--font-sans); /* Choice chips, selection-bar field labels, library rows, counts in the control row. */
+  --text-label: 600 11px/14px var(--font-sans); /* Field labels (base.css label) and column-menu headings, in muted. */
+  --text-caption: 700 10px/14px var(--font-sans); /* Uppercase group captions in the library sidebar. */
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.workspace {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.control {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}

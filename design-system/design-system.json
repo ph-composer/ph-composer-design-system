@@ -1,0 +1,25 @@
+{
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-03T23:41:58Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-12-05T06:30:00Z",
+    "by": "Ed May",
+    "note": "Re-synced for PR #672 (METr export S6): shell.css re-copied into bundle.css with the Export tab's centred actions row (.phc-export-actions), the failure block (.phc-export-failure) and the off-screen copy buffer; ExportReadiness guideline and preview show the title-only header, exporter blockers and the actions row. Tokens unchanged.",
+    "via": "Claude Code \u00b7 ph-composer/ph-composer-skp feature/metr-export-s6 (PR #672, before merge)"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "PhComposer",
+  "sections": {},
+  "title": "PH-Composer Design System",
+  "v": 3
+}

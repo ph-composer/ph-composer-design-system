@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PH-Composer Design System</title>
+<meta name="description" content="The PH-Composer design system: panel tokens, component guidelines with static previews, and the brand kit.">
+<link rel="icon" href="brand/assets/web/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="design-system/tokens.css">
+<style>
+  :root { --page-max: 1120px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f9fa; color: var(--ink); font: 400 15px/1.5 var(--font-sans); }
+  a { color: var(--interaction-highlight); }
+  header.site { background: #fff; border-bottom: 1px solid var(--line); }
+  .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 16px; }
+  header.site .wrap { display: flex; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; }
+  header.site img { width: 44px; height: 44px; }
+  header.site h1 { margin: 0; font: 600 24px/1.2 var(--font-sans); }
+  header.site p { margin: 2px 0 0; color: var(--muted); }
+  nav.toc { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
+  main { padding: 24px 0 64px; }
+  section { margin-top: 36px; }
+  h2 { font: 600 19px/1.3 var(--font-sans); margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin-top: 16px; overflow: hidden; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 16px; border-bottom: 1px solid var(--table-rule); }
+  .card-head h3 { margin: 0; font: 600 15px/1.3 var(--font-sans); }
+  .card-head .group { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card-head .links { margin-left: auto; font-size: 13px; }
+  .card-head p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 14px; }
+  .frame { position: relative; overflow: hidden; }
+  .frame iframe { border: 0; transform-origin: 0 0; display: block; background: #fff; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .swatch { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; grid-template-columns: 36px 1fr; gap: 4px 10px; align-items: center; }
+  .swatch span.chip { width: 36px; height: 36px; border-radius: 4px; border: 1px solid #0000001a; grid-row: span 2; }
+  .swatch code { font-size: 12px; }
+  .swatch small { color: var(--muted); }
+  .brand-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .brand-row img { height: 72px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .note { font-size: 13px; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <img src="brand/assets/svg/mark.svg" alt="PH-Composer mark">
+    <div>
+      <h1>PH-Composer Design System</h1>
+      <p>How the PH-Composer panel looks and behaves, and the brand kit around it.</p>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#components">Components</a>
+      <a href="#colour">Colour</a>
+      <a href="#brand">Brand</a>
+      <a href="https://github.com/ph-composer/ph-composer-design-system">Repository</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="cover" aria-label="Cover"></section>
+
+  <section id="guide">
+    <h2>Start here</h2>
+    <p class="lede">The guidelines are in <a href="design-system/README.md">design-system/README.md</a>; each component has its own README next to its preview. The panel's stylesheets in <a href="https://github.com/ph-composer/ph-composer-skp/tree/main/src/ph_composer/html">ph-composer-skp</a> are authoritative: this site is a reading aid, and every preview below is static markup styled by a verbatim copy of those stylesheets. No PH-Composer code runs here.</p>
+    <p class="note">Which commit each part matches, and what is known to lag, is recorded in the sync receipts at the end of <a href="design-system/README.md">design-system/README.md</a>.</p>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <p class="lede">Static renditions with synthetic data.</p>
+    <div id="cards"></div>
+  </section>
+
+  <section id="colour">
+    <h2>Colour tokens</h2>
+    <p class="lede">From <a href="design-system/tokens.json">tokens.json</a>. Each note says whether the name is a CSS variable in the panel or a descriptive alias for a literal.</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+
+  <section id="brand">
+    <h2>Brand</h2>
+    <p class="lede">The Open Floorplan mark, lockups, icons and web assets, with their generator. Read <a href="brand/BRAND_USAGE.md">BRAND_USAGE.md</a> before using the name or mark, and open the <a href="brand/index.html">proof sheet</a> to check sizes and grounds.</p>
+    <div class="brand-row">
+      <img src="brand/assets/svg/mark.svg" alt="Open Floorplan mark">
+      <img src="brand/assets/svg/mark-sketchup.svg" alt="Open Floorplan mark, SketchUp variant">
+      <img src="brand/assets/lockups/lockup-suite-horizontal.svg" alt="PH-Composer horizontal lockup">
+      <img src="brand/assets/lockups/lockup-sketchup-horizontal.svg" alt="PH-Composer for SketchUp horizontal lockup">
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Generated by <code>tools/build_gallery.py</code>. Content is AGPL-3.0-or-later; the PH-Composer name and Open Floorplan mark are reserved as described in <a href="brand/BRAND_USAGE.md">BRAND_USAGE.md</a>.</div>
+</footer>
+<script>
+(function () {
+  var DATA = {"cover": {"name": "Cover", "group": "", "subtitle": "", "height": 288, "width": 960, "summary": ""}, "cards": [{"name": "ChoiceChip", "group": "Controls", "subtitle": "Static rendition · synthetic values", "height": 400, "width": 960, "summary": "A choice cell drawn as a 24px chip that fills its cell, editable or read only."}, {"name": "SelectionBar", "group": "Controls", "subtitle": "Static rendition · checked Faces", "height": 280, "width": 820, "summary": "A bar floating over the bottom of a work surface while something there is checked: a count, the owner's controls and a clear icon."}, {"name": "SettingChoice", "group": "Controls", "subtitle": "Static rendition", "height": 140, "width": 960, "summary": "A list of choices for one setting, with the current one marked."}, {"name": "Toolbar", "group": "Controls", "subtitle": "Static rendition", "height": 112, "width": 960, "summary": "Compact icon groups, one job each, outlined once as a single control."}, {"name": "ColumnMenu", "group": "Data", "subtitle": "Static rendition · open menu", "height": 560, "width": 560, "summary": "A column's menu, opened from the ellipsis in its header: sort, a Show checklist, Clear filter, and the column's paint controls."}, {"name": "LibrarySidebar", "group": "Data", "subtitle": "Static rendition", "height": 400, "width": 960, "summary": "A library's records, beside the screen that uses them."}, {"name": "Table", "group": "Data", "subtitle": "Static rendition · synthetic Segment headings, Zones and Faces", "height": 400, "width": 1080, "summary": "The shared record table, shown with representative Zones / Faces rows: one full-width tree table with column-scoped controls."}, {"name": "OutlineMap", "group": "Data display", "subtitle": "Static rendition with invented outlines", "height": 380, "width": 960, "summary": "An outline map shipped with the extension: borders, markers, rings and one pin, with no map tiles and no network."}, {"name": "ExportReadiness", "group": "Feedback", "subtitle": "Static rendition", "height": 420, "width": 960, "summary": "What is left before the Model can be exported, once per cause, and the export commands under it."}, {"name": "ManagedOptionsDialog", "group": "Feedback", "subtitle": "Static rendition · staged, nothing saved", "height": 700, "width": 820, "summary": "Manage Levels: the shared modal that stages a Model's Levels until Save. Building Segments are managed from their heading rows (Table) and settings dialog, not here."}, {"name": "Notice", "group": "Feedback", "subtitle": "Static rendition", "height": 260, "width": 960, "summary": "The panel's one floating notice, raised with `panel.notify(message, tone)`."}, {"name": "RecordForm", "group": "Feedback", "subtitle": "Static rendition", "height": 250, "width": 620, "summary": "A record's create, duplicate, delete or replace form, in the shared modal above a stationary page."}, {"name": "Tooltip", "group": "Feedback", "subtitle": "Static rendition · shown beside its trigger", "height": 150, "width": 960, "summary": "The app tooltip: one shared hover and focus hint, replacing native `title` hints."}, {"name": "Inspector", "group": "Frame", "subtitle": "Static rendition · generic pane", "height": 230, "width": 1000, "summary": "A generic column beside a work surface, showing one section for the current tool, selection or record."}, {"name": "PageHeader", "group": "Frame", "subtitle": "Static rendition", "height": 84, "width": 960, "summary": "The one header every pane opens with: title, secondary actions, then the one filled primary action at the right."}, {"name": "PillRow", "group": "Frame", "subtitle": "Static rendition", "height": 112, "width": 960, "summary": "Pills beneath a pane's subtabs that pick one table of the shown subtab, one work surface at a time."}, {"name": "Subtabs", "group": "Frame", "subtitle": "Static rendition", "height": 72, "width": 960, "summary": "Peer work surfaces inside one pane, one shown at a time."}, {"name": "SourceCards", "group": "Navigation", "subtitle": "Static rendition", "height": 440, "width": 960, "summary": "A column of cards beside one pane, each card a subject the pane can show, with its state."}], "colours": [{"name": "interaction-highlight", "value": "#075360", "usage": "CSS variable --interaction-highlight in base.css :root. Selection and interaction: pressed controls, the active tab, selected rows and drawing elements, primary buttons (through --accent in .phc-workspace) and checkbox accents. White text on it."}, {"name": "interaction-highlight-hover", "value": "#064550", "usage": "CSS variable --interaction-highlight-hover in base.css :root. Hover and focus fill of a primary or pressed control."}, {"name": "interaction-highlight-tint", "value": "#07536014", "usage": "CSS variable --interaction-highlight-tint in base.css :root. Fill under a chosen setting, a hovered button or menu item, a selected drawing element. Text stays ink or interaction-highlight."}, {"name": "interaction-highlight-soft", "value": "#e3eff1", "usage": "CSS variable --interaction-highlight-soft in base.css :root. Fill of a checked table row (tr.is-checked td, table.css)."}, {"name": "interaction-highlight-outline", "value": "#07536040", "usage": "CSS variable --interaction-highlight-outline in base.css :root. Outline of a list row or menu item under the pointer or keyboard focus."}, {"name": "row-hover-wash", "value": "#0753600d", "usage": "CSS variable --row-hover-wash in base.css :root. Laid over every cell of the row under the pointer, on top of white, a flag, a check or a chip; never a single-cell tint."}, {"name": "drawing-highlight", "value": "#bf5560", "usage": "CSS variable --drawing-highlight in base.css :root. Pointer and keyboard focus inside a drawing: hover outlines, insertion previews, drop targets. Never selection."}, {"name": "drawing-highlight-hover", "value": "#a53f52", "usage": "CSS variable --drawing-highlight-hover in base.css :root. A drawing control under the pointer."}, {"name": "drawing-highlight-tint", "value": "#bf556014", "usage": "CSS variable --drawing-highlight-tint in base.css :root. Fill of a hovered drawing region."}, {"name": "drawing-highlight-halo", "value": "#bf556033", "usage": "CSS variable --drawing-highlight-halo in base.css :root. Halo behind a hovered or focused drawing target."}, {"name": "ink", "value": "#132a2b", "usage": "CSS variable --ink in base.css :root. Text of every page: the workspace, notices, dialogs, headings and the two separate windows."}, {"name": "muted", "value": "#5d6b73", "usage": "CSS variable --muted in base.css :root. Secondary text: counts, captions, field labels, hints, unit labels. One value for every page; the workspace no longer re-scopes it."}, {"name": "muted-strong", "value": "#46565e", "usage": "CSS variable --muted-strong in base.css :root. Table header labels, inactive subtab labels and other text a step firmer than muted."}, {"name": "muted-faint", "value": "#7b878e", "usage": "CSS variable --muted-faint in base.css :root. Disabled text, placeholders, the required marker and the empty-state glyph."}, {"name": "icon-ink", "value": "#3a4a51", "usage": "CSS variable --icon-ink in base.css :root. Glyph ink at rest: row icons, header actions and toolbar glyphs, a step darker than secondary text so thin outline icons keep their definition."}, {"name": "paper", "value": "#ffffff", "usage": "CSS variable --paper in base.css :root. The ground of every page (#fff since the shell and workspace share one cool neutral ramp)."}, {"name": "surface", "value": "#ffffff", "usage": "CSS variable --surface in base.css :root. Opaque backing for sticky table columns and the floating selection bar."}, {"name": "surface-alt", "value": "#f6f8f9", "usage": "CSS variable --surface-alt in base.css :root. Second surface: the table header, a tree's group heading row, disabled controls and quiet panels."}, {"name": "line", "value": "#e1e6e9", "usage": "CSS variable --line in base.css :root. Hairline rules, card and table frames, header column separators. One value for every page."}, {"name": "line-strong", "value": "#c9d2d7", "usage": "CSS variable --line-strong in base.css :root. Resting borders of fields, buttons and bubbles, and the column resizer."}, {"name": "table-rule", "value": "#edf0f2", "usage": "Descriptive alias: no CSS variable. Literal in table.css: the hairline under each table row."}, {"name": "neutral-chip-fill", "value": "#edf1f2", "usage": "Descriptive alias: no CSS variable. Literal var(--category-fill, #edf1f2) in table.css: fill of a choice chip whose value has no colour of its own (Level Not set, an Assembly without a colour)."}, {"name": "tooltip-surface", "value": "#233c43", "usage": "Descriptive alias: no CSS variable. Literal in overlay.css .row-tooltip: fill of the app tooltip; white 12px text on it."}, {"name": "warning-ink", "value": "#785400", "usage": "CSS variable --warning-ink in base.css :root. Text and glyph of something unfinished or refused: a missing choice's ?, a blocked export line, a row marker."}, {"name": "warning-surface", "value": "#fff0c2", "usage": "CSS variable --warning-surface in base.css :root. Fill of a flagged cell (td.is-flagged)."}, {"name": "warning-surface-alt", "value": "#ffe6a0", "usage": "CSS variable --warning-surface-alt in base.css :root. Fill of the ? chip inside a flagged cell, and the second amber of a zebra of flagged rows."}, {"name": "warning-border", "value": "#d8b45c", "usage": "CSS variable --warning-border in base.css :root. Border of a warning notice."}, {"name": "amber", "value": "#a45d05", "usage": "CSS variable --amber in base.css :root. Text of a withheld value or inventory warning (library.css) and a Thermal Bridge row that blocks export."}, {"name": "error-surface", "value": "#fff0ed", "usage": "CSS variable --error-surface in base.css :root. Fill of an error notice, a cell error and a hovered delete icon."}, {"name": "red", "value": "#a43a2d", "usage": "CSS variable --red in base.css :root. Destructive actions, invalid entries and failed requests."}, {"name": "chip-wall", "value": "#f9eccc", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Wall chip; ink text on it."}, {"name": "chip-roof-ceiling", "value": "#dec2c2", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Roof or ceiling chip; ink text on it."}, {"name": "chip-floor", "value": "#dedede", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Floor chip; ink text on it."}, {"name": "chip-air-boundary", "value": "#fffff1", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Air boundary chip; ink text on it."}, {"name": "chip-outdoors", "value": "#cdecff", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Outdoors chip; ink text on it."}, {"name": "chip-ground", "value": "#e8d2bd", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Ground chip; ink text on it."}, {"name": "chip-to-neighbour", "value": "#ffdede", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the To neighbour (Adiabatic) chip; ink text on it."}, {"name": "chip-surface", "value": "#bddebd", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Surface chip; ink text on it."}, {"name": "chip-attached-zone", "value": "#fffff1", "usage": "Descriptive alias: no CSS variable; computed by face_words.fill() as a 26% tint of honeybee's display hue and set on the chip as --category-fill. Fill of the Attached zone chip; ink text on it."}]};
+  var base = new URL("design-system/", document.baseURI);
+  var styles = ['tokens.css', 'components/bundle.css'].map(function (p) {
+    return '<link rel="stylesheet" href="' + new URL(p, base).href + '">';
+  }).join('');
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function frame(card, container) {
+    var box = el('div', { 'class': 'frame' });
+    var iframe = el('iframe', { title: card.name + ' preview', loading: 'lazy', width: card.width, height: card.height });
+    box.appendChild(iframe);
+    container.appendChild(box);
+    function fit() {
+      var scale = Math.min(1, box.clientWidth / card.width);
+      iframe.style.transform = 'scale(' + scale + ')';
+      box.style.height = Math.ceil(card.height * scale) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    var url = new URL('components/' + card.name + '/preview.html', base);
+    fetch(url).then(function (r) { return r.text(); }).then(function (src) {
+      var doc = src.replace(/^<!--\s*@dsCard[^>]*-->\s*/, '');
+      var baseTag = '<base href="' + url.href + '">';
+      doc = /<head[^>]*>/i.test(doc) ? doc.replace(/<head[^>]*>/i, function (m) { return m + baseTag + styles; }) : baseTag + styles + doc;
+      iframe.srcdoc = doc;
+    }).catch(function () {
+      box.replaceChildren(el('p', { 'class': 'note', style: 'padding:12px 16px' }, 'Serve this folder over HTTP to see the preview (python3 -m http.server).'));
+    });
+  }
+
+  if (DATA.cover) {
+    var cover = el('div', { 'class': 'card' });
+    document.getElementById('cover').appendChild(cover);
+    frame(DATA.cover, cover);
+  }
+
+  var cards = document.getElementById('cards');
+  DATA.cards.forEach(function (card) {
+    var wrap = el('article', { 'class': 'card', id: 'c-' + card.name });
+    var head = el('div', { 'class': 'card-head' });
+    head.appendChild(el('h3', {}, card.name));
+    if (card.group) head.appendChild(el('span', { 'class': 'group' }, card.group));
+    var links = el('span', { 'class': 'links' });
+    var a = el('a', { href: 'design-system/components/' + card.name + '/README.md' }, 'Guidelines');
+    links.appendChild(a);
+    head.appendChild(links);
+    if (card.summary) head.appendChild(el('p', {}, card.summary));
+    wrap.appendChild(head);
+    cards.appendChild(wrap);
+    frame(card, wrap);
+  });
+
+  var sw = document.getElementById('swatches');
+  DATA.colours.forEach(function (t) {
+    var item = el('div', { 'class': 'swatch', title: t.usage });
+    var chip = el('span', { 'class': 'chip' });
+    chip.style.background = t.value;
+    item.appendChild(chip);
+    item.appendChild(el('code', {}, t.name));
+    item.appendChild(el('small', {}, t.value));
+    sw.appendChild(item);
+  });
+})();
+</script>
+</body>
+</html>

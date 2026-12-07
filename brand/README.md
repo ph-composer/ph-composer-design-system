@@ -1,5 +1,7 @@
 # PH-Composer Brand Assets
 
+This folder was `ph-composer/brand`; it moved into the [PH-Composer Design System](../README.md) on 2026-12-07 with its history. Run the commands below from this `brand/` folder. Paths in this file are relative to it.
+
 Source of record for the PH-Composer Open Floorplan mark, alpha crane illustration, wordmark lockups, SketchUp icon exports, web favicons, CSS brand tokens, and usage guidelines.
 
 See [BRAND_USAGE.md](BRAND_USAGE.md) for clear space, minimum sizes, palette contrast rules, typography, and the trademark policy. Open [index.html](index.html) in a browser to inspect the static proof sheet at actual pixel sizes across `#ffffff`, `#f6f3ec`, `#f3f3f7`, and `#33261d` grounds.
