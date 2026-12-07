@@ -8,24 +8,23 @@ The mark is three architectural foreground forms (Espresso L-wall, Maple L-wall,
 and a bright corner accent module) framing a white negative-space courtyard.
 
 Usage:
-    uv run generator/floorplan_mark.py assets/svg
-    uv run generator/floorplan_mark.py assets/svg --product rhino=#23513a
-    uv run generator/floorplan_mark.py assets/svg --product-color #23513a --product-name rhino
+    uv run tools/brand/floorplan_mark.py design-system/assets/svg
+    uv run tools/brand/floorplan_mark.py design-system/assets/svg --product rhino=#23513a
+    uv run tools/brand/floorplan_mark.py design-system/assets/svg --product-color #23513a --product-name rhino
+
+Colours come from design-system/tokens.json (palette.py).
 """
 
 from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
-MAPLE = "#d9a66b"
-MAPLE_DEEP = "#c68a4e"
-GREEN = "#b8d430"
-ORANGE = "#f2691e"
-ESPRESSO = "#33261d"
-WARM_WHITE = "#f6f3ec"
-MONO_INK = "#241a13"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from palette import ESPRESSO, GREEN, MAPLE, MONO_INK, ORANGE, WARM_WHITE
+
 CURRENT = "currentColor"
 
 VIEW_BOX = "0 0 64 64"

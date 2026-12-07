@@ -1,6 +1,6 @@
 A choice cell drawn as a 24px chip that fills its cell, editable or read only.
 
-Editable: `select.phc-enum-cell` (table.css), `radius-pill`, 12px text, the native select with `appearance: none` and the shared inset chevron (`background-image: var(--choice-chevron, var(--choice-chevron-dark))`, 16px at right 8px). Fill comes from `--category-fill`, else `neutral-chip-fill`; label colour from `--category-ink`, else inherited.
+Editable: `select.phc-enum-cell` (table.css), `radius-pill`, 12px text, the native select with `appearance: none` and the shared inset chevron (`background-image: var(--choice-chevron, var(--choice-chevron-dark))`, 16px at right 8px). Fill comes from `--category-fill`, else `surface-alt`; label colour from `--category-ink`, else inherited.
 
 Who sets what:
 - Face types and boundaries: `face_words.paintFill()` sets `--category-fill` to a light tint; ink label, dark chevron.

@@ -1,34 +1,34 @@
-/* PH-Composer panel stylesheets, copied verbatim from ph-composer/ph-composer-skp feat/phase-07-mechanical-p4-05@8218ed04bd0d0e3258276a165fd3027dc10a4f44
-   (PR #568, the Mechanical tab, captured 2026-11-24), in index.html link order; shell.css re-copied from feature/metr-export-s6 (PR #672, the Export tab, 2026-12-05). Repository CSS is authoritative; this copy is a reading
-   aid for the static previews. Builder drawing styles (drawing_dimensions.css, features/assemblies/assembly.css,
-   features/windows/windows.css, features/thermal_bridges/thermal_bridges.css) and feature screens
-   (features/climate/climate.css) are not included. */
+/* PH-Composer panel stylesheets, copied verbatim from ph-composer/ph-composer-skp main@f5b59d7bd58775353b27ae610c172f6f1c965a14
+   (2026-12-07, after the brand re-skin, BR-03), in index.html link order. Repository CSS is authoritative; this
+   copy is a reading aid for the static previews. Drawing and feature styles (drawing_dimensions.css, feedback.css,
+   line_groups/, features/*/ except zones) are not included. Check with tools/check_bundle.py. */
 
 /* ===== src/ph_composer/html/base.css ===== */
 /* Tokens, page defaults, typography and the shared controls every screen uses.
    Load first: every other sheet builds on these. */
 :root {
   color-scheme: light;
-  --interaction-highlight: #075360;
-  --interaction-highlight-tint: #07536014;
-  --interaction-highlight-hover: #064550;
+  --interaction-highlight: #33261d;
+  --interaction-highlight-tint: #33261d14;
+  --interaction-highlight-hover: #241a13;
+  --interaction-highlight-halo: #33261d24;
+  --chosen-accent: #7d9415;
+  --chosen-accent-dark: #6b8010;
   --drawing-highlight: #bf5560;
   --drawing-highlight-tint: #bf556014;
   --drawing-highlight-hover: #a53f52;
   --drawing-highlight-halo: #bf556033;
-  --ink: #132a2b;
-  --choice-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132a2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ink: #2a211b;
+  --choice-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --choice-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  /* One cool neutral ramp for every page: the panel, its dialogs and the two separate windows. */
-  --muted: #5d6b73;
-  --muted-faint: #7b878e;
+  /* SketchUp neutral grey ramp for every page: the panel, its dialogs and the two separate windows. */
+  --muted: #6a6e79;
+  --muted-faint: #858994;
   --paper: #fff;
   --card: #fff;
-  --line: #e1e6e9;
-  --line-strong: #c9d2d7;
-  --surface-alt: #f6f8f9;
-  --green: #075360;
-  --green-dark: #064550;
+  --line: #e0e1e9;
+  --line-strong: #c9cdd2;
+  --surface-alt: #f3f3f7;
   --amber: #a45d05;
   --red: #a43a2d;
   /* The type scale: metadata, controls, body, section titles, page titles. */
@@ -44,7 +44,7 @@
   --radius-pill: 999px;
   --control-height: 30px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --shadow-float: 0 6px 20px #10242c1a, 0 1px 2px #10242c14;
+  --shadow-float: 0 6px 20px #2a211b1a, 0 1px 2px #2a211b14;
   /* Semantic roles that repeat across the screens. */
   --warning-ink: #785400;
   --warning-surface: #fff0c2;
@@ -52,13 +52,13 @@
   --warning-surface-alt: #ffe6a0;
   --warning-border: #d8b45c;
   --error-surface: #fff0ed;
-  --muted-strong: #46565e;
+  --muted-strong: #4a4d57;
   /* Glyph ink at rest: a step darker than secondary text, so thin outline icons keep their definition. */
-  --icon-ink: #3a4a51;
-  --interaction-highlight-outline: #07536040;
-  --interaction-highlight-soft: #e3eff1;
+  --icon-ink: #4a4d57;
+  --interaction-highlight-outline: #33261d40;
+  --interaction-highlight-soft: #f3f3f7;
   /* The row hover wash, laid over a cell's own background. */
-  --row-hover-wash: #0753600d;
+  --row-hover-wash: #33261d0a;
   /* Opaque backing for sticky table columns (table.css). */
   --surface: #fff;
   /* The inset every pane's content shares with the tab row. */
@@ -107,8 +107,10 @@ button {
 }
 button:hover { border-color: var(--interaction-highlight); }
 button:focus-visible { outline: 2px solid var(--interaction-highlight); outline-offset: -2px; }
-button.primary { border-color: var(--green); color: #fff; background: var(--green); }
+button.primary { border-color: var(--interaction-highlight); color: #fff; background: var(--interaction-highlight); }
 button.primary:hover, button.primary:focus-visible { background: var(--interaction-highlight-hover); }
+button.primary:focus-visible { outline: 2px solid var(--interaction-highlight); outline-offset: 1px;
+  box-shadow: inset 0 0 0 2px #fff; }
 footer { padding: 0 20px 18px; color: var(--muted); font-size: 11px; }
 /* The persistent panel shell. */
 html { height: 100%; }
@@ -134,10 +136,25 @@ html { height: 100%; }
   min-height: var(--control-height);
   padding: 4px 10px;
 }
-.phc-workspace input::placeholder { color: var(--muted-faint); }
-/* A checkbox keeps its own 16 px box, not the text controls' height and padding, so it sits level with its label. */
-.phc-workspace input[type=checkbox] { width: 16px; height: 16px; min-height: 16px; padding: 0;
-  accent-color: var(--interaction-highlight); }
+.phc-workspace input::placeholder { color: var(--muted); }
+/* A checkbox keeps its own 16 px box, not the text controls' height and padding, so it sits level with its label.
+   Custom-painted so SketchUp 2023 (Chromium 88, before accent-color) renders the chosen-state green reliably. */
+.phc-workspace input[type=checkbox] {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px; min-height: 16px; padding: 0;
+  border: 1.5px solid var(--muted); border-radius: 3px; background: #fff;
+  background-repeat: no-repeat; background-position: center; background-size: 12px 12px;
+  accent-color: var(--chosen-accent); cursor: pointer;
+}
+.phc-workspace input[type=checkbox]:checked {
+  border-color: var(--chosen-accent); background-color: var(--chosen-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4 6.5 11.7 12.8 4.6'/%3E%3C/svg%3E");
+}
+.phc-workspace input[type=checkbox]:indeterminate {
+  border-color: var(--chosen-accent); background-color: var(--chosen-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E");
+}
+.phc-workspace input[type=checkbox]:disabled { opacity: .55; cursor: not-allowed; }
 /* Every choice reads the same: the field's own outline with the kit's chevron, never the native arrow. */
 .phc-workspace select {
   appearance: none; -webkit-appearance: none; padding-right: 28px;
@@ -156,7 +173,7 @@ html { height: 100%; }
   background: var(--interaction-highlight-hover);
   border-color: var(--interaction-highlight);
 }
-/* The current choice in a setting list reads like the active sidebar row: teal tint, teal text, at rest
+/* The current choice in a setting list reads like the active sidebar row: espresso tint and ink, at rest
    and on hover. A setting list marks its choices `phc-setting-choice`. */
 .phc-workspace button[data-dimension-format][aria-pressed="true"],
 .phc-workspace button[data-dimension-format][aria-pressed="true"]:hover:enabled,
@@ -174,7 +191,16 @@ html { height: 100%; }
   background: var(--interaction-highlight);
   border-color: var(--interaction-highlight);
 }
-/* A primary that cannot run yet is the quiet disabled button: no washed-out teal. */
+.phc-workspace button.primary:focus-visible,
+.phc-workspace .phc-icon-button[aria-pressed="true"]:focus-visible,
+.phc-workspace .phc-table .row-icon[aria-pressed="true"]:focus-visible,
+.phc-workspace button[aria-pressed="true"]:not(.phc-setting-choice):not([data-dimension-format]):not(.phc-pill):focus-visible,
+.phc-workspace .phc-tabs [aria-pressed=true]:focus-visible {
+  outline: 2px solid var(--interaction-highlight);
+  outline-offset: 1px;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+/* A primary that cannot run yet is the quiet disabled button. */
 .phc-workspace .primary:disabled { color: var(--muted); background: var(--surface-alt); border-color: var(--line-strong); }
 .phc-app-header {
   display: flex;
@@ -184,14 +210,23 @@ html { height: 100%; }
   border-bottom: 1px solid var(--line);
   background: var(--surface-alt);
 }
-.phc-tabs { display: flex; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; gap: 4px; padding: 8px var(--page-gutter); }
+/* The Open Floorplan mark at the tab row's start, aligned with the page gutter and first tab row. */
+.phc-app-mark {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin: 12px 0 12px var(--page-gutter);
+  align-self: flex-start;
+  background: url("brand/mark.svg") center / contain no-repeat;
+}
+.phc-tabs { display: flex; flex-wrap: wrap; min-width: 0; flex: 1 1 auto; gap: 4px; padding: 8px var(--page-gutter) 8px 10px; }
 /* A tab is as wide as its label. A row too narrow for them all wraps, so no tab is clipped or off-screen. */
 .phc-workspace .phc-tabs button { flex: none; min-height: var(--control-height); padding: 5px 12px; border: 0; border-radius: var(--radius-sm);
   color: var(--muted-strong); font-weight: 500; white-space: nowrap; }
-.phc-workspace .phc-tabs button:hover:enabled { color: var(--ink); background-color: #0d2a3010; }
+.phc-workspace .phc-tabs button:hover:enabled { color: var(--ink); background-color: #33261d10; }
 .phc-workspace .phc-tabs [aria-pressed=true], .phc-workspace .phc-tabs [aria-pressed=true]:hover:enabled { background: var(--accent); color: #fff; }
 .phc-workspace .phc-tabs button:disabled { color: var(--muted-faint); background: transparent; }
-/* Sub-tabs are a quieter second level: text tabs on one rule, the current one underlined in teal. */
+/* Sub-tabs are a quieter second level: text tabs on one rule, the current one underlined in espresso. */
 .phc-subtabs { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0 var(--page-gutter); border-bottom: 1px solid var(--line); }
 .phc-workspace .phc-subtabs button { min-height: 36px; padding: 0 2px; border: 0; border-radius: 0; background: transparent;
   color: var(--muted); font-weight: 500; }
@@ -204,7 +239,7 @@ html { height: 100%; }
   box-shadow: inset 0 -2px var(--interaction-highlight);
 }
 /* The pill row beneath a page's subtabs picks one table inside the shown subtab: setting choices drawn as pills,
-   the current one in the active teal tint (pill_row.js). */
+   the current one in the active espresso tint (pill_row.js). */
 .phc-pill-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px var(--page-gutter) 0; }
 .phc-workspace .phc-pill-row button.phc-pill { min-height: 28px; height: 28px; padding: 0 12px;
   border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--surface);
@@ -238,14 +273,14 @@ html { height: 100%; }
 .phc-icon-button.phc-cell-cancel[hidden] { display: none; }
 .phc-table td.inventory-selected { background: var(--interaction-highlight-tint); }
 .phc-table td.inventory-selected .phc-cell-input { box-shadow: inset 0 0 0 1px var(--interaction-highlight); }
-/* The tab row's end: the display units, then the app's Setup gear, kept together at every width. */
+/* The tab row's end: display units, Feedback and Setup, kept together at every width. */
 .phc-app-tools { display: flex; flex: 0 0 auto; align-items: center; align-self: center; gap: 4px; margin: 0 var(--page-gutter) 0 8px; }
 .phc-unit-toggle { display: flex; flex: 0 0 auto; align-items: center; }
 .phc-workspace .phc-unit-toggle button { min-width: 36px; min-height: 28px; padding: 2px 8px; border-radius: 0; color: var(--muted-strong); }
 .phc-workspace .phc-unit-toggle button:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .phc-workspace .phc-unit-toggle button:last-child { margin-left: -1px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-/* The current unit system is a setting, so it reads as the chosen setting: teal tint and teal text. Solid
-   teal stays with navigation and the primary action. */
+/* The current unit system is a setting, so it reads as the chosen setting: espresso tint and ink. Solid
+   espresso stays with navigation and the primary action. */
 .phc-workspace .phc-unit-toggle button[aria-pressed="true"], .phc-workspace .phc-unit-toggle button[aria-pressed="true"]:hover:enabled {
   position: relative;
   z-index: 1;
@@ -299,7 +334,7 @@ html { height: 100%; }
 .phc-footer .phc-footer-link { width: auto; margin-left: auto; padding: 0; border: 0; background: none;
   color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 .phc-footer .phc-footer-link:hover, .phc-footer .phc-footer-link:focus-visible { color: var(--ink); }
-.phc-form { padding: 16px; border-bottom: 1px solid var(--line); background: #f5f9fa; }
+.phc-form { padding: 16px; border-bottom: 1px solid var(--line); background: var(--surface-alt); }
 .phc-form form { display: flex; flex-wrap: wrap; gap: 12px; }
 .phc-form label { display: flex; flex-direction: column; gap: 5px; max-width: 100%; }
 .phc-form input, .phc-form select { width: 160px; max-width: 100%; }
@@ -334,11 +369,11 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
 }
 @media (max-width: 500px) {
   :root { --page-gutter: 8px; }
-  /* Let tabs use the full width. A final slot reserves the unit switch and the Setup gear beside the last
-     row, rather than reserving their width on every row and forcing a third navigation row. */
+  /* A final slot holds the app tools on the last row so other tab rows can use the full width. */
   .phc-app-header { position: relative; }
-  .phc-tabs { gap: 2px; padding-right: 8px; }
-  .phc-tabs::after { content: ""; flex: none; width: 112px; height: 30px; }
+  .phc-app-mark { width: 20px; height: 20px; margin: 13px 0 0 var(--page-gutter); }
+  .phc-tabs { gap: 2px; padding-right: 8px; padding-left: 6px; }
+  .phc-tabs::after { content: ""; flex: none; width: 146px; height: 30px; }
   .phc-workspace .phc-tabs button { padding-left: 8px; padding-right: 8px; }
   .phc-app-tools { position: absolute; right: 8px; bottom: 8px; margin: 0; }
   /* The window already names the product. Keep its version, edit context and help on one quiet line. */
@@ -362,7 +397,7 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
   color:var(--icon-ink);
 }
 .phc-workspace .phc-icon-button:hover:enabled, .phc-workspace .phc-help:hover:enabled {
-  color:var(--ink); background-color:#0d2a300f; border-color:transparent; }
+  color:var(--ink); background-color:#33261d0f; border-color:transparent; }
 .phc-workspace .phc-icon-button:disabled { background-color:transparent; border-color:transparent; opacity:.45; }
 /* One held back for a stated reason looks disabled but stays hoverable, so its tooltip can give the reason. */
 .phc-workspace .phc-icon-button[aria-disabled="true"],
@@ -478,7 +513,7 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
   width: max-content;
   max-width: min(320px, calc(100vw - 16px));
   padding: 7px 10px;
-  background: #233c43;
+  background: var(--interaction-highlight);
   color: white;
   border-radius: var(--radius-sm);
   box-shadow: 0 2px 8px #0002;
@@ -497,9 +532,9 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
   padding: var(--dialog-padding);
   color: var(--ink);
   background: #fff;
-  box-shadow: 0 16px 48px #10242c24, 0 2px 6px #10242c14;
+  box-shadow: 0 16px 48px #2a211b24, 0 2px 6px #2a211b14;
 }
-.phc-dialog::backdrop { background: rgba(15, 23, 28, .18); }
+.phc-dialog::backdrop { background: rgba(42, 33, 27, .18); }
 .phc-workspace .phc-dialog-close { position: absolute; top: calc(var(--dialog-padding) - 3px); right: calc(var(--dialog-padding) - 6px); width: 30px; height: 30px;
   min-height: 30px; padding: 5px; border-color: transparent; background: transparent; color: var(--muted-strong); }
 .phc-blocked-reason-text { max-width: 280px; margin: 0; line-height: 1.45; }
@@ -619,6 +654,8 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
   background: transparent;
 }
 .phc-menu-state { display: block; color: var(--muted); font-size: var(--text-xs); margin-top: 3px; }
+.phc-action-menu-item:hover .phc-menu-state,
+.phc-action-menu-item:focus-visible .phc-menu-state { color: var(--muted-strong); }
 .phc-bubble.is-submenu::before { top: var(--bubble-pointer-y); left: -7px; transform: rotate(-45deg); }
 .phc-bubble.is-submenu.opens-left::before { left: auto; right: -7px; transform: rotate(135deg); }
 /* App-wide confirmation buttons: Cancel left, primary action right. */
@@ -690,7 +727,7 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
 .phc-form-dialog form > :not(label) { flex-basis: 100%; }
 /* On the label's own line, at its right end, so a required field is no taller than its neighbours. */
 .phc-form-dialog label { position: relative; }
-.phc-required { position: absolute; top: 1px; right: 0; color: var(--muted-faint); font-size: var(--text-xs); font-weight: 400; }
+.phc-required { position: absolute; top: 1px; right: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 400; }
 /* What a disabled Create is waiting for is guidance, not an error. */
 .phc-form-dialog .cell-error.phc-form-hint { color: var(--muted); }
 .phc-form-dialog label {
@@ -734,7 +771,7 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
 .phc-selection-bar { position: absolute; z-index: 20; left: 0; right: 0; bottom: 36px; width: fit-content;
   margin: 0 auto; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 2 * var(--page-gutter, 20px));
   padding: 8px 10px 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff);
-  box-shadow: 0 6px 24px #0b1f2626, 0 1px 3px #0b1f261a; }
+  box-shadow: 0 6px 24px #2a211b26, 0 1px 3px #2a211b1a; }
 .phc-selection-bar[hidden] { display: none; }
 /* Docked (selection_bar.js `reserve`): in flow beneath the work surface, so it covers nothing. */
 .phc-selection-bar.is-docked { position: relative; bottom: auto; margin-top: 8px; }
@@ -762,7 +799,7 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
 .phc-workspace .phc-action-menu .phc-action-menu-item.phc-setting-choice::before { content: ""; flex: 0 0 14px; width: 14px;
   height: 14px; background: transparent;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
-.phc-workspace .phc-action-menu .phc-action-menu-item.phc-setting-choice[aria-pressed="true"]::before { background: currentColor; }
+.phc-workspace .phc-action-menu .phc-action-menu-item.phc-setting-choice[aria-pressed="true"]::before { background: var(--chosen-accent-dark); }
 
 /* ===== src/ph_composer/html/shell.css ===== */
 /* The panel shell: the tab row, the panes under it, the notice layer and the status bar. */
@@ -882,12 +919,12 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
    the widths it sets, so nothing here names a feature's data. */
 .live-panel .phc-table td, .live-panel .phc-table th { font-size: 13px; }
 .live-panel .phc-table [aria-invalid="true"] { border-color: var(--red); }
-.live-panel .phc-table .host-selected td { background: #edf6f7; }
+.live-panel .phc-table .host-selected td { background: var(--surface-alt); }
 .live-panel .phc-table td { overflow: hidden; text-overflow: ellipsis; }
 .phc-table { --col-actions-width: var(--row-actions-width, 80px); --col-hierarchy-width: 110px; --col-name-width: 220px; border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
 /* A quiet grid: a hairline under each row, and column separators only in the header, where they are
    the resize handles' place. */
-.phc-table th, .phc-table td { height: 34px; padding: 3px 8px; border-bottom: 1px solid #edf0f2; text-align: right; white-space: nowrap; }
+.phc-table th, .phc-table td { height: 34px; padding: 3px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .phc-table th { position: sticky; top: 0; z-index: 3; background: var(--surface-alt); border-bottom-color: var(--line); border-right: 1px solid var(--line); color: var(--muted-strong); font-weight: 600; white-space: normal; height: 38px; }
 .live-panel .phc-table th { font-size: var(--text-sm); }
 /* Only the sticky identity cells are opaque, so the scroller's edge shade shows through the rest. */
@@ -923,12 +960,14 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 /* Hover marks the whole row with a wash laid over whatever the cell already shows (white, a flag, a
    selection), so it never borrows a chip's colour or hides a state. The focused cell keeps its ring. */
 .phc-table tbody tr:hover > td { background-image: linear-gradient(var(--row-hover-wash), var(--row-hover-wash)); }
+.phc-table tbody tr:hover > td.is-muted,
+.phc-table tbody tr:hover > td.col-hierarchy { color: var(--muted-strong); }
 .phc-table .phc-editable-cell:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--interaction-highlight); }
 .phc-workspace .phc-table .phc-cell-input:focus-visible { outline: 0; }
 .phc-table .phc-cell-input[aria-invalid="true"] { box-shadow: inset 0 -2px var(--red); }
 /* A number edited in place lines up with the read-only numbers beside it. */
 .phc-table td.is-numeric .phc-cell-input { text-align: right; }
-.phc-table tr:focus-within td { background: #edf6f7; }
+.phc-table tr:focus-within td { background: var(--surface-alt); }
 @media (max-width: 900px) {
   .phc-table td.col-name { position: static; }
   .phc-table th.col-name { left: auto; }
@@ -976,13 +1015,13 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 /* A chip is as wide as its longest choice, never a bar across the column. */
 .phc-table select.phc-enum-cell { width: auto; min-width: 72px; max-width: calc(100% - 8px); height: 24px; min-height: 24px; margin: 0 4px;
   padding: 0 28px 0 10px; border: 0; border-radius: var(--radius-pill); font: inherit; font-size: var(--text-sm);
-  text-overflow: ellipsis; background-color: var(--category-fill, #edf1f2); color: var(--category-ink, inherit); }
+  text-overflow: ellipsis; background-color: var(--category-fill, var(--surface-alt)); color: var(--category-ink, inherit); }
 /* A value set elsewhere (a paired Surface): retain its category colour, with a lock instead of the editable
    chip's chevron. Keep the label at full contrast. */
 .phc-table .phc-enum-pill { display: inline-block; width: auto; min-width: 72px; max-width: 100%; height: 24px; padding: 0 30px 0 10px; overflow: hidden;
   border-radius: var(--radius-pill); font-size: var(--text-sm); line-height: 24px; text-overflow: ellipsis; vertical-align: middle; white-space: nowrap;
-  cursor: default; background-color: var(--category-fill, #edf1f2);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23132a2b' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+  cursor: default; background-color: var(--category-fill, var(--surface-alt));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a211b' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
   background-position: right 9px center; background-size: 13px 13px; background-repeat: no-repeat; }
 .phc-table td.phc-pill-cell { padding: 0 4px; text-align: left; }
 /* The pill covers its cell, so it carries the focus ring and the locked look itself. */
@@ -1015,7 +1054,7 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 /* A heading row's name is a field; it takes the row's weight too. */
 .phc-table.is-tree tr.tier-0 .phc-cell-input { font-weight: 600; }
 .phc-table.has-check-only-actions th.col-actions .phc-th-label { display: none; }
-.live-panel .phc-table.is-tree .host-selected td, .phc-table.is-tree tr.tier-0:focus-within > td { background-color: #e6f1f3; }
+.live-panel .phc-table.is-tree .host-selected td, .phc-table.is-tree tr.tier-0:focus-within > td { background-color: var(--surface-alt); }
 /* A heading row (`row.heading`) opens a run of top-level rows without holding them: a firmer band than the rows it
    heads, its cells at the top of the band so a two-line name and the row's actions line up. A muted cell stands
    for rows left aside (the Zones tab's No Building Segment). */
@@ -1071,8 +1110,8 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 
 /* A row's checkbox heads its Actions cell. */
 .phc-table .row-check, .phc-table th .row-check { width: 16px; height: 16px; min-height: 0; margin: 0 8px 0 2px;
-  vertical-align: middle; accent-color: var(--interaction-highlight); }
-.live-panel .phc-table tr.is-checked td { background: var(--interaction-highlight-soft); }
+  vertical-align: middle; accent-color: var(--chosen-accent); }
+.live-panel .phc-table tr.is-checked td { background: var(--surface-alt); }
 /* A screen that asks for it keeps its row icons quiet: shown while the pointer is over the row or focus is in
    it. A checked box is state, so it stays, and while any row is checked every row shows its box. */
 .phc-table.reveals-row-actions td .row-icon, .phc-table.reveals-row-actions td .row-check { opacity: 0; }
@@ -1099,10 +1138,10 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 /* A sticky cell is its own stacking context, so a bubble inside it would rank only as high as the cell: the
    next row's sticky cells paint over it unless the cell that holds an open bubble rises above them. */
 .phc-table th.has-open-bubble, .phc-table td.has-open-bubble { z-index: 30; }
-/* A table with no rows says so once, centred in the space the rows would take, under a quiet mark. */
+/* A table with no rows says so once, centred in the space the rows would take, under the crane mark. */
 .phc-empty { margin: 0; padding: 36px 16px 32px; color: var(--muted); text-align: center; line-height: 1.5; }
-.phc-empty::before { content: ""; display: block; width: 24px; height: 24px; margin: 0 auto 10px; background: var(--muted-faint);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.phc-empty::before { content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 12px;
+  background: url("brand/crane.svg") center / contain no-repeat; }
 .phc-empty:empty { display: none; }
 .phc-empty-action { display: block; margin: -16px auto 32px; }
 .phc-empty .phc-empty-action { margin: 12px auto 0; }
@@ -1119,7 +1158,7 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 /* A table wider than its pane shades the edge it continues past; the shade lifts once scrolled to the end. */
 .phc-inventory-table, .phc-table-mount, .tb-schedule-table, .tb-totals-table {
   background-color: #fff;
-  background-image: linear-gradient(to left, #fff 40%, #fff0), linear-gradient(to left, #10242c1a, #10242c00);
+  background-image: linear-gradient(to left, #fff 40%, #fff0), linear-gradient(to left, #2a211b1a, #2a211b00);
   background-position: right center, right center; background-size: 48px 100%, 20px 100%;
   background-repeat: no-repeat; background-attachment: local, scroll; }
 .is-empty-table, .phc-inventory-table:not(.is-overflowing), .phc-table-mount:not(.is-overflowing) { background-image: none !important; }
@@ -1144,7 +1183,7 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 
 /* ===== src/ph_composer/html/source_cards.css ===== */
 /* Source cards (source_cards.js): a column of cards beside a pane, each with its state. A selected card carries
-   the active-row teal in its border and fill, never a side accent. At narrow widths the select takes their place. */
+   the active-row espresso border and SketchUp grey fill, never a side accent. At narrow widths the select takes their place. */
 .phc-source-cards { flex: 0 0 248px; min-width: 0; }
 .phc-source-card-list { display: flex; flex-direction: column; gap: 8px; }
 .phc-source-card-caption { margin: 8px 0 0; color: var(--muted); font-size: var(--text-xs); text-transform: uppercase;
@@ -1166,6 +1205,10 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
   white-space: nowrap; }
 .phc-source-card-chip[data-tone="warning"] { background: var(--warning-surface-alt); color: var(--warning-ink); }
 .phc-source-card-chip[data-tone="ok"] { background: var(--interaction-highlight-soft); color: var(--interaction-highlight); }
+.phc-source-card.is-selected .phc-source-card-chip:not([data-tone="warning"]) {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 .phc-source-card-select { display: none; }
 @media (max-width: 700px) {
   .phc-source-cards { flex: none; width: 100%; }
@@ -1398,18 +1441,18 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 .category-warm { --category-fill: #fff2cc; }
 .category-rose { --category-fill: #f6e3e3; }
 .category-wood { --category-fill: #efe3d1; }
-.category-neutral { --category-fill: #edf1f2; }
+.category-neutral { --category-fill: var(--surface-alt); }
 .category-blue { --category-fill: #e1effa; }
 .category-violet { --category-fill: #ede7f4; }
 .phc-category-bar { width: 4px; height: 18px; border-radius: 2px; background: var(--category-fill, #d7d2c6); }
 .phc-inventory-table .phc-table .phc-record-color {
-  display: block; width: 20px; height: 20px; min-height: 20px; margin: auto; padding: 0; border: 1px solid #10242c33;
+  display: block; width: 20px; height: 20px; min-height: 20px; margin: auto; padding: 0; border: 1px solid #2a211b33;
   border-radius: var(--radius-sm);
 }
 /* A count badge is neutral: a number to open, not a state. */
 .phc-workspace .phc-inventory-table .phc-table .phc-uses-count {
   min-height: 20px; min-width: 20px; padding: 0 6px; border-radius: var(--radius-pill);
-  background: #eef2f3; color: var(--muted-strong); border: 0; font-size: var(--text-xs); font-weight: 600;
+  background: var(--surface-alt); color: var(--muted-strong); border: 0; font-size: var(--text-xs); font-weight: 600;
 }
 .phc-inventory-table .phc-bubble-anchor { display: inline-block; vertical-align: middle; }
 .phc-withheld { color: var(--amber); cursor: help; border-bottom: 1px dotted currentColor; padding: 3px; }
@@ -1418,26 +1461,26 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 .phc-color-form {
   position: fixed; z-index: 110; box-sizing: border-box; width: 336px; padding: 16px;
   max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto;
-  border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #172c3b26;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #2a211b26;
 }
 .phc-color-form h2 { font-size: 14px; overflow-wrap: anywhere; margin-bottom: 12px; }
 .phc-color-palette { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
 .phc-color-choice { display: flex; align-items: center; gap: 8px; }
 .phc-color-choice .phc-color-palette { flex: 1 1 auto; margin: 0; }
 .phc-color-choice .phc-color-swatch { height: 24px; min-height: 24px; }
-.phc-color-form .phc-color-swatch, .phc-color-choice .phc-color-swatch { width: 100%; height: 30px; min-height: 30px; padding: 0; border: 1px solid #8c989e; }
+.phc-color-form .phc-color-swatch, .phc-color-choice .phc-color-swatch { width: 100%; height: 30px; min-height: 30px; padding: 0; border: 1px solid var(--muted); }
 .phc-color-swatch[aria-pressed="true"], .phc-color-swatch:hover:enabled {
   outline: 2px solid var(--interaction-highlight); outline-offset: 2px;
 }
 /* Reset to default sits under the swatches it is one more choice among, showing the colour it returns to. */
 .phc-color-reset { display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 14px; }
-.phc-color-reset-swatch { width: 14px; height: 14px; border: 1px solid #8c989e; border-radius: var(--radius-sm); }
+.phc-color-reset-swatch { width: 14px; height: 14px; border: 1px solid var(--muted); border-radius: var(--radius-sm); }
 .phc-custom-color { display: flex; gap: 14px; width: 100%; margin-bottom: 4px; }
 .phc-graphical-color { flex: 1; min-width: 0; }
 .phc-custom-color label { width: 100px; }
 .phc-custom-color label input { width: 100%; }
 .phc-color-square {
-  position: relative; height: 120px; border: 1px solid #8c989e; border-radius: var(--radius-sm); cursor: crosshair; touch-action: none;
+  position: relative; height: 120px; border: 1px solid var(--muted); border-radius: var(--radius-sm); cursor: crosshair; touch-action: none;
   background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
 }
 .phc-color-square:focus-visible { outline: 2px solid var(--interaction-highlight); outline-offset: 2px; }
@@ -1446,15 +1489,15 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
   box-shadow: 0 0 0 1px #333; transform: translate(-50%, -50%); pointer-events: none;
 }
 .phc-color-form input.phc-color-hue {
-  width: 100%; min-height: 16px; height: 16px; padding: 0; margin: 10px 0 0; border: 1px solid #8c989e;
+  width: 100%; min-height: 16px; height: 16px; padding: 0; margin: 10px 0 0; border: 1px solid var(--muted);
   border-radius: 8px; appearance: none; -webkit-appearance: none;
   background: linear-gradient(to right, red, #ff0, #0f0, #0ff, #00f, #f0f, red);
 }
 .phc-color-hue::-webkit-slider-thumb {
   appearance: none; -webkit-appearance: none; width: 10px; height: 20px; border: 2px solid white;
-  border-radius: var(--radius-sm); background: transparent; box-shadow: 0 0 0 1px #53676e; cursor: ew-resize;
+  border-radius: var(--radius-sm); background: transparent; box-shadow: 0 0 0 1px var(--muted-strong); cursor: ew-resize;
 }
-.phc-color-preview { display: block; height: 36px; border: 1px solid #8c989e; border-radius: var(--radius-sm); }
+.phc-color-preview { display: block; height: 36px; border: 1px solid var(--muted); border-radius: var(--radius-sm); }
 .phc-color-square[aria-disabled="true"] { cursor: default; opacity: .6; }
 
 .phc-inventory-surface .phc-inventory-controls, [data-pane="assemblies"] .phc-inventory-controls { margin: 12px 0; }
@@ -1499,11 +1542,11 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
   background: var(--interaction-highlight-tint); }
 /* Its children take the row's flex gap directly. */
 .library-sidebar-decoration { display: contents; }
-.library-sidebar-swatch { display: inline-block; width: 14px; min-width: 14px; height: 14px; border: 1px solid #10242c59;
+.library-sidebar-swatch { display: inline-block; width: 14px; min-width: 14px; height: 14px; border: 1px solid #2a211b59;
   border-radius: var(--radius-sm); }
 .library-sidebar-name { overflow: hidden; text-overflow: ellipsis; }
 .library-sidebar-row-button > .phc-glyph { flex: none; margin-left: auto; color: var(--muted); }
-/* The record the work surface shows, as an active sidebar row: teal on its tint, unchanged on hover. */
+/* The record the work surface shows, as an active sidebar row: --interaction-highlight on its tint, unchanged on hover. */
 .phc-workspace .library-sidebar-row-button.is-current, .phc-workspace .library-sidebar-row-button.is-current:hover:enabled {
   background: var(--interaction-highlight-tint); color: var(--interaction-highlight); font-weight: 600; }
 .library-sidebar-row-button > .library-sidebar-known { color: var(--interaction-highlight); }
@@ -1592,4 +1635,3 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 .library-export-summary p { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
 .library-export-summary p:not(.muted) + p.muted { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .library-export-summary p.muted { color: var(--muted); font-size: var(--text-sm); }
-

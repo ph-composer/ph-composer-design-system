@@ -8,9 +8,12 @@ The mark is a stack of blocks in true isometric projection: pale blocks on a map
 with one coloured block held above its place.
 
 Usage:
-    uv run generator/lift_mark.py assets/svg
-    uv run generator/lift_mark.py assets/svg --product rhino=#23513a
-    uv run generator/lift_mark.py assets/svg --product-color #23513a --product-name rhino
+    uv run tools/brand/lift_mark.py design-system/assets/svg
+    uv run tools/brand/lift_mark.py design-system/assets/svg --product rhino=#23513a
+    uv run tools/brand/lift_mark.py design-system/assets/svg --product-color #23513a --product-name rhino
+
+Shared brand colours come from design-system/tokens.json (palette.py); SHADE and GLASS are
+illustration-only shades of the crane.
 """
 
 from __future__ import annotations
@@ -18,20 +21,19 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from palette import GREEN, MAPLE, MAPLE_DEEP, ORANGE, WARM_WHITE
 
 UNIT = 40.0
 COS_30 = math.cos(math.radians(30))
 STOREY = 0.8
 SHADE = "#3a2a1c"
 
-WHITE = "#f6f3ec"
-MAPLE = "#d9a66b"
-MAPLE_DEEP = "#c68a4e"
-GREEN = "#b8d430"
-ORANGE = "#f2691e"
-ESPRESSO = "#33261d"
+WHITE = WARM_WHITE
 GLASS = "#3a2e26"
 CURRENT = "currentColor"
 

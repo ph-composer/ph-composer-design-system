@@ -8,7 +8,9 @@
 """Export the complete PH-Composer brand asset kit from `floorplan_mark.py` (and alpha `crane` from `lift_mark.py`).
 
 Run from the repository root:
-    DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run generator/export_kit.py
+    DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib uv run tools/brand/export_kit.py
+
+Writes design-system/assets/. Colours come from design-system/tokens.json (palette.py).
 """
 
 from __future__ import annotations
@@ -22,11 +24,19 @@ import cairosvg
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import floorplan_mark  # noqa: E402
-import lift_mark  # noqa: E402
+import floorplan_mark
+import lift_mark
+from palette import (
+    ESPRESSO,
+    INK_MUTED,
+    MAPLE,
+    MAPLE_DEEP,
+    ORANGE_TEXT,
+    WARM_WHITE,
+)
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-ASSETS_DIR = REPO_ROOT / "assets"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ASSETS_DIR = REPO_ROOT / "design-system" / "assets"
 SVG_DIR = ASSETS_DIR / "svg"
 PNG_DIR = ASSETS_DIR / "png"
 PDF_DIR = ASSETS_DIR / "pdf"
@@ -146,8 +156,8 @@ def lockup_horizontal_svg(
     mark_vb: str,
     mark_body: str,
     subtitle: str | None = None,
-    subtitle_colour: str = "#b84a0c",
-    wordmark_colour: str = "#33261d",
+    subtitle_colour: str = ORANGE_TEXT,
+    wordmark_colour: str = ESPRESSO,
 ) -> str:
     """Horizontal lockup: Open Floorplan mark beside Figtree 700 wordmark."""
     if subtitle is None:
@@ -177,8 +187,8 @@ def lockup_stacked_svg(
     mark_vb: str,
     mark_body: str,
     subtitle: str | None = None,
-    subtitle_colour: str = "#b84a0c",
-    wordmark_colour: str = "#33261d",
+    subtitle_colour: str = ORANGE_TEXT,
+    wordmark_colour: str = ESPRESSO,
 ) -> str:
     """Stacked lockup: centred Open Floorplan mark above Figtree 700 wordmark."""
     height = 176 if subtitle is None else 196
@@ -240,7 +250,7 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
         (
             "lockup-suite-horizontal-dark",
             lockup_horizontal_svg(
-                suite_dark_vb, suite_dark_body, wordmark_colour="#f6f3ec"
+                suite_dark_vb, suite_dark_body, wordmark_colour=WARM_WHITE
             ),
             320,
             80,
@@ -248,7 +258,7 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
         (
             "lockup-suite-stacked-dark",
             lockup_stacked_svg(
-                suite_dark_vb, suite_dark_body, wordmark_colour="#f6f3ec"
+                suite_dark_vb, suite_dark_body, wordmark_colour=WARM_WHITE
             ),
             240,
             176,
@@ -259,8 +269,8 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
                 skp_dark_vb,
                 skp_dark_body,
                 subtitle="for SketchUp",
-                subtitle_colour="#d9a66b",
-                wordmark_colour="#f6f3ec",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
             ),
             320,
             80,
@@ -271,8 +281,8 @@ def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
                 skp_dark_vb,
                 skp_dark_body,
                 subtitle="for SketchUp",
-                subtitle_colour="#d9a66b",
-                wordmark_colour="#f6f3ec",
+                subtitle_colour=MAPLE,
+                wordmark_colour=WARM_WHITE,
             ),
             240,
             196,
@@ -310,10 +320,10 @@ def export_web_assets(variants: dict[str, tuple[str, str]]) -> None:
         append_images=ico_frames[1:],
     )
 
-    # apple-touch-icon.png: 180x180 on #f6f3ec tinted ground
+    # apple-touch-icon.png: 180x180 on the phc-white tinted ground
     touch_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">\n'
-        '  <rect width="180" height="180" fill="#f6f3ec"/>\n'
+        f'  <rect width="180" height="180" fill="{WARM_WHITE}"/>\n'
         f'  <svg x="22" y="22" width="136" height="136" viewBox="{mark_vb}">\n'
         f"{mark_body}\n"
         "  </svg>\n"
@@ -323,19 +333,19 @@ def export_web_assets(variants: dict[str, tuple[str, str]]) -> None:
         render_png_bytes(touch_svg, 180, 180)
     )
 
-    # social-preview.png: 1200x630 Open Floorplan mark + Figtree wordmark on #f6f3ec ground
+    # social-preview.png: 1200x630 Open Floorplan mark + Figtree wordmark on the phc-white ground
     social_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">\n'
-        '  <rect width="1200" height="630" fill="#f6f3ec"/>\n'
-        '  <rect x="0" y="618" width="1200" height="12" fill="#c68a4e"/>\n'
+        f'  <rect width="1200" height="630" fill="{WARM_WHITE}"/>\n'
+        f'  <rect x="0" y="618" width="1200" height="12" fill="{MAPLE_DEEP}"/>\n'
         f'  <svg x="730" y="105" width="400" height="400" viewBox="{mark_vb}">\n'
         f"{mark_body}\n"
         "  </svg>\n"
-        '  <text x="84" y="250" fill="#33261d" font-family="Figtree, system-ui, -apple-system, sans-serif" '
+        f'  <text x="84" y="250" fill="{ESPRESSO}" font-family="Figtree, system-ui, -apple-system, sans-serif" '
         'font-size="76" font-weight="700" letter-spacing="-1.5">PH-Composer</text>\n'
-        '  <text x="86" y="318" fill="#33261d" font-family="Figtree, system-ui, -apple-system, sans-serif" '
+        f'  <text x="86" y="318" fill="{ESPRESSO}" font-family="Figtree, system-ui, -apple-system, sans-serif" '
         'font-size="34" font-weight="500">Model passive buildings in SketchUp.</text>\n'
-        '  <text x="86" y="388" fill="#5b5148" font-family="DM Mono, ui-monospace, monospace" '
+        f'  <text x="86" y="388" fill="{INK_MUTED}" font-family="DM Mono, ui-monospace, monospace" '
         'font-size="20" font-weight="400">Open-source Phius modeling · SKP to HBJSON</text>\n'
         "</svg>\n"
     )
