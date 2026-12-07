@@ -29,13 +29,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
 SVG_DIR = ASSETS_DIR / "svg"
 PNG_DIR = ASSETS_DIR / "png"
+PDF_DIR = ASSETS_DIR / "pdf"
 SKETCHUP_DIR = ASSETS_DIR / "sketchup"
 LOCKUPS_DIR = ASSETS_DIR / "lockups"
 WEB_DIR = ASSETS_DIR / "web"
 QR_DIR = ASSETS_DIR / "qr"
 
-PNG_SIZES = (16, 24, 32, 64, 128, 256, 512)
-CRANE_PNG_SIZES = (64, 128, 256, 512)
+PNG_SIZES = (16, 24, 32, 48, 64, 128, 256, 512, 1024)
+CRANE_PNG_SIZES = (64, 128, 256, 512, 1024)
+LOCKUP_SCALES = (1, 2, 4)
 
 
 def render_png_bytes(svg_text: str, width: int, height: int | None = None) -> bytes:
@@ -75,9 +77,16 @@ def export_svgs() -> dict[str, tuple[str, str]]:
 
 
 def export_pngs(variants: dict[str, tuple[str, str]]) -> None:
-    """Export PNGs at every required size for suite, SketchUp product, mono, and alpha crane."""
+    """Export PNGs at every required size for all light/dark mark variants and alpha crane."""
     PNG_DIR.mkdir(parents=True, exist_ok=True)
-    for base in ("mark", "mark-sketchup", "mark-mono"):
+    for base in (
+        "mark",
+        "mark-dark",
+        "mark-mono",
+        "mark-mono-dark",
+        "mark-sketchup",
+        "mark-sketchup-dark",
+    ):
         view_box, body = variants[base]
         for size in PNG_SIZES:
             svg_text = floorplan_mark.format_svg(view_box, body, size=size)
@@ -89,6 +98,23 @@ def export_pngs(variants: dict[str, tuple[str, str]]) -> None:
     for size in CRANE_PNG_SIZES:
         svg_text = floorplan_mark.format_svg(crane_vb, crane_body, size=size)
         (PNG_DIR / f"crane-{size}.png").write_bytes(render_png_bytes(svg_text, size))
+
+
+def export_pdfs(variants: dict[str, tuple[str, str]]) -> None:
+    """Export scalable 128pt vector PDFs for all mark variants and alpha crane."""
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    for base in (
+        "mark",
+        "mark-dark",
+        "mark-mono",
+        "mark-mono-dark",
+        "mark-sketchup",
+        "mark-sketchup-dark",
+        "crane",
+    ):
+        view_box, body = variants[base]
+        svg_text = floorplan_mark.format_svg(view_box, body, size=128)
+        (PDF_DIR / f"{base}.pdf").write_bytes(render_pdf_bytes(svg_text, 128, 128))
 
 
 def export_sketchup_icons(variants: dict[str, tuple[str, str]]) -> None:
@@ -121,6 +147,7 @@ def lockup_horizontal_svg(
     mark_body: str,
     subtitle: str | None = None,
     subtitle_colour: str = "#b84a0c",
+    wordmark_colour: str = "#33261d",
 ) -> str:
     """Horizontal lockup: Open Floorplan mark beside Figtree 700 wordmark."""
     if subtitle is None:
@@ -129,7 +156,7 @@ def lockup_horizontal_svg(
             f'  <svg x="4" y="4" width="72" height="72" viewBox="{mark_vb}">\n'
             f"{mark_body}\n"
             "  </svg>\n"
-            '  <text x="88" y="51" fill="#33261d" font-family="Figtree, system-ui, -apple-system, sans-serif" '
+            f'  <text x="88" y="51" fill="{wordmark_colour}" font-family="Figtree, system-ui, -apple-system, sans-serif" '
             'font-size="32" font-weight="700" letter-spacing="-0.64">PH-Composer</text>\n'
             "</svg>\n"
         )
@@ -138,7 +165,7 @@ def lockup_horizontal_svg(
         f'  <svg x="4" y="4" width="72" height="72" viewBox="{mark_vb}">\n'
         f"{mark_body}\n"
         "  </svg>\n"
-        '  <text x="88" y="42" fill="#33261d" font-family="Figtree, system-ui, -apple-system, sans-serif" '
+        f'  <text x="88" y="42" fill="{wordmark_colour}" font-family="Figtree, system-ui, -apple-system, sans-serif" '
         'font-size="28" font-weight="700" letter-spacing="-0.56">PH-Composer</text>\n'
         f'  <text x="89" y="62" fill="{subtitle_colour}" font-family="DM Mono, ui-monospace, monospace" '
         f'font-size="14" font-weight="500">{subtitle}</text>\n'
@@ -151,6 +178,7 @@ def lockup_stacked_svg(
     mark_body: str,
     subtitle: str | None = None,
     subtitle_colour: str = "#b84a0c",
+    wordmark_colour: str = "#33261d",
 ) -> str:
     """Stacked lockup: centred Open Floorplan mark above Figtree 700 wordmark."""
     height = 176 if subtitle is None else 196
@@ -168,7 +196,7 @@ def lockup_stacked_svg(
         f'  <svg x="64" y="8" width="112" height="112" viewBox="{mark_vb}">\n'
         f"{mark_body}\n"
         "  </svg>\n"
-        '  <text x="120" y="152" text-anchor="middle" fill="#33261d" '
+        f'  <text x="120" y="152" text-anchor="middle" fill="{wordmark_colour}" '
         'font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" '
         'letter-spacing="-0.56">PH-Composer</text>\n'
         f"{sub_el}"
@@ -177,24 +205,87 @@ def lockup_stacked_svg(
 
 
 def export_lockups(variants: dict[str, tuple[str, str]]) -> None:
-    """Export horizontal and stacked wordmark lockups for suite and SketchUp."""
+    """Export light and dark horizontal/stacked wordmark lockups as SVGs and @1x/@2x/@4x PNGs."""
     LOCKUPS_DIR.mkdir(parents=True, exist_ok=True)
     suite_vb, suite_body = variants["mark"]
+    suite_dark_vb, suite_dark_body = variants["mark-dark"]
     skp_vb, skp_body = variants["mark-sketchup"]
+    skp_dark_vb, skp_dark_body = variants["mark-sketchup-dark"]
 
-    (LOCKUPS_DIR / "lockup-suite-horizontal.svg").write_text(
-        lockup_horizontal_svg(suite_vb, suite_body), encoding="utf-8"
+    lockups = (
+        (
+            "lockup-suite-horizontal",
+            lockup_horizontal_svg(suite_vb, suite_body),
+            320,
+            80,
+        ),
+        (
+            "lockup-suite-stacked",
+            lockup_stacked_svg(suite_vb, suite_body),
+            240,
+            176,
+        ),
+        (
+            "lockup-sketchup-horizontal",
+            lockup_horizontal_svg(skp_vb, skp_body, subtitle="for SketchUp"),
+            320,
+            80,
+        ),
+        (
+            "lockup-sketchup-stacked",
+            lockup_stacked_svg(skp_vb, skp_body, subtitle="for SketchUp"),
+            240,
+            196,
+        ),
+        (
+            "lockup-suite-horizontal-dark",
+            lockup_horizontal_svg(
+                suite_dark_vb, suite_dark_body, wordmark_colour="#f6f3ec"
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-suite-stacked-dark",
+            lockup_stacked_svg(
+                suite_dark_vb, suite_dark_body, wordmark_colour="#f6f3ec"
+            ),
+            240,
+            176,
+        ),
+        (
+            "lockup-sketchup-horizontal-dark",
+            lockup_horizontal_svg(
+                skp_dark_vb,
+                skp_dark_body,
+                subtitle="for SketchUp",
+                subtitle_colour="#d9a66b",
+                wordmark_colour="#f6f3ec",
+            ),
+            320,
+            80,
+        ),
+        (
+            "lockup-sketchup-stacked-dark",
+            lockup_stacked_svg(
+                skp_dark_vb,
+                skp_dark_body,
+                subtitle="for SketchUp",
+                subtitle_colour="#d9a66b",
+                wordmark_colour="#f6f3ec",
+            ),
+            240,
+            196,
+        ),
     )
-    (LOCKUPS_DIR / "lockup-suite-stacked.svg").write_text(
-        lockup_stacked_svg(suite_vb, suite_body), encoding="utf-8"
-    )
-    (LOCKUPS_DIR / "lockup-sketchup-horizontal.svg").write_text(
-        lockup_horizontal_svg(skp_vb, skp_body, subtitle="for SketchUp"),
-        encoding="utf-8",
-    )
-    (LOCKUPS_DIR / "lockup-sketchup-stacked.svg").write_text(
-        lockup_stacked_svg(skp_vb, skp_body, subtitle="for SketchUp"), encoding="utf-8"
-    )
+
+    for stem, svg_text, base_w, base_h in lockups:
+        (LOCKUPS_DIR / f"{stem}.svg").write_text(svg_text, encoding="utf-8")
+        for scale in LOCKUP_SCALES:
+            suffix = "" if scale == 1 else f"@{scale}x"
+            (LOCKUPS_DIR / f"{stem}{suffix}.png").write_bytes(
+                render_png_bytes(svg_text, base_w * scale, base_h * scale)
+            )
 
 
 def export_web_assets(variants: dict[str, tuple[str, str]]) -> None:
@@ -292,6 +383,7 @@ def main() -> None:
     remove_legacy_lift_files()
     variants = export_svgs()
     export_pngs(variants)
+    export_pdfs(variants)
     export_sketchup_icons(variants)
     export_lockups(variants)
     export_web_assets(variants)

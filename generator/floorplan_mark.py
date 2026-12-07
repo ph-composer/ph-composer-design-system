@@ -116,6 +116,9 @@ def build_variants(products: dict[str, str]) -> dict[str, tuple[str, str]]:
         variants[f"mark-{name}"] = floorplan_mark(
             accent=colour, espresso=ESPRESSO, maple=MAPLE
         )
+        variants[f"mark-{name}-dark"] = floorplan_mark(
+            accent=colour, espresso=WARM_WHITE, maple=MAPLE
+        )
     return variants
 
 
