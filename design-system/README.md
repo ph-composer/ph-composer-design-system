@@ -83,6 +83,13 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-16
+
+Synced to `feat/source-energy-factors-802` (ph-composer/ph-composer-skp#814), ahead of its merge. Changed:
+
+- `components/bundle.css`: `features/zones/zones.css` re-copied. It gains `.phc-segment-settings-values`, several numbers on one line of a Building Segment settings row in equal columns, and `.phc-segment-settings-heading`, the column headings above them. The other seven sections match.
+- Tokens, previews and markup unchanged. No preview draws the Building Segment settings dialog.
+
 ### Sync receipt · 2026-12-07 (BR-04)
 
 Synced to `main@f5b59d7b` (full hash above), after the brand re-skin (ph-composer/ph-composer-skp#614, `BR-03`), and folded the brand kit into this folder. Changed:
