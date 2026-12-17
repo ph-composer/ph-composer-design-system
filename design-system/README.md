@@ -146,6 +146,10 @@ Synced to `main@d292f45a` (ph-composer/ph-composer-skp#570, P4-07, the Hot Water
 - Export readiness: a group is one cause per export section, so one Locate names one kind of record.
 - Tokens, previews and markup unchanged.
 
+### Sync receipt · 2026-12-16
+
+Source cards gain contributed cards (ph-composer/ph-composer-skp#828, the Climate tab's Project details). Changed: the SourceCards guide names `SourceCards.contribute` and `contributed`. No stylesheet changed; `bundle.css` is as before.
+
 ### Sync receipt · 2026-11-10
 
 Synced to `main@6d06ff4` (full hash above), after the Spaces UI/UX refinement (ph-composer/ph-composer-skp#426, PRs #427 to #434). Nine earlier PRs (#380, #384, #386, #394, #395, #399, #400, #402, #405) had changed the six stylesheets since 2026-11-04 without a sync; this one covers them too. Changed:
