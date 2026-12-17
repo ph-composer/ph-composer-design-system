@@ -83,6 +83,17 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-17 (photovoltaics, PV-02)
+
+Checked against `feat/photovoltaics-pv-02` (ph-composer/ph-composer-skp#844, the Mechanical tab's Photovoltaics
+table), ahead of its merge. `tools/check_bundle.py` reports all eight bundled sections the same and all 46 `base.css`
+`:root` properties matching tokens.json; the only stylesheet the change touches, `features/mechanical/mechanical.css`,
+is not bundled. Changed:
+
+- `components/Table/README.md`: the unit quantities gain `electric_capacity` (kW in SI and IP) for an Array's capacity
+  and name `annual_energy` (kWh/yr in both) for its production.
+- Tokens, `bundle.css`, previews and markup unchanged.
+
 ### Sync receipt · 2026-12-17 (foundation interface, FI-03)
 
 Synced `features/zones/zones.css` to `feat/foundation-interface-fi-03@ed9c4ed2` (ph-composer/ph-composer-skp#782, the
