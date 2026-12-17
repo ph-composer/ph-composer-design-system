@@ -83,6 +83,15 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-17 (split walls at grade, GS-04)
+
+Synced to `feat/grade-split-gs-04@5dff5c19` (ph-composer/ph-composer-skp#852, the Split walls at grade dialog), ahead
+of its merge. `features/zones/zones.css` gained the dialog's rules (`.phc-grade-split-*`), all scoped to that dialog;
+its section of `components/bundle.css` is re-copied verbatim and `tools/check_bundle.py` reports all eight bundled
+sections the same and all 46 `base.css` `:root` properties matching tokens.json. Tokens, shared parts, icons (the
+dialog uses the existing `split` icon) and previews unchanged: the dialog is a feature screen built from the form
+dialog, setting choices, unit field and reason button as they are.
+
 ### Sync receipt · 2026-12-17 (photovoltaics, PV-02)
 
 Checked against `feat/photovoltaics-pv-02` (ph-composer/ph-composer-skp#844, the Mechanical tab's Photovoltaics
