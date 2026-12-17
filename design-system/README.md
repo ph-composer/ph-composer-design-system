@@ -83,6 +83,19 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-17 (foundation interface, FI-03)
+
+Synced `features/zones/zones.css` to `feat/foundation-interface-fi-03@ed9c4ed2` (ph-composer/ph-composer-skp#782, the
+Foundation section of the Building Segment settings), ahead of its merge. `tools/check_bundle.py` against that commit
+reported only `zones.css` changed; the other seven sections and all 46 `base.css` `:root` properties match. Changed:
+
+- `components/bundle.css`: the zones section re-copied. It adds the Building Segment settings dialog's several-number
+  row (`phc-segment-settings-values`, `phc-segment-settings-heading`), which landed earlier without a sync, and one
+  number with its unit on a line (`phc-segment-settings-value`, `phc-segment-settings-unit`), moved from the Mechanical
+  section's `mech-segment-*` classes so every settings section shares it (`SegmentSettings.number`).
+- The header comment names the source of the zones section.
+- Tokens, previews and markup unchanged: no card shows the settings dialog.
+
 ### Sync receipt · 2026-12-07 (BR-04)
 
 Synced to `main@f5b59d7b` (full hash above), after the brand re-skin (ph-composer/ph-composer-skp#614, `BR-03`), and folded the brand kit into this folder. Changed:
