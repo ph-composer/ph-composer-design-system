@@ -1,7 +1,6 @@
 /* PH-Composer panel stylesheets, copied verbatim from ph-composer/ph-composer-skp main@f5b59d7bd58775353b27ae610c172f6f1c965a14
-   (2026-12-07, after the brand re-skin, BR-03) and features/zones/zones.css from
-   feat/grade-split-gs-04@5dff5c19630464f67e9d5271c8e0e4b788556aa0 (2026-12-17), in index.html link
-   order. Repository CSS is authoritative; this
+   (2026-12-07, after the brand re-skin, BR-03) and shell.css and
+   features/zones/zones.css from feat/issue-764-01@808c00ca (2026-12-24), in index.html link order. Repository CSS is authoritative; this
    copy is a reading aid for the static previews. Drawing and feature styles (drawing_dimensions.css, feedback.css,
    line_groups/, features/*/ except zones) are not included. Check with tools/check_bundle.py. */
 
@@ -895,6 +894,8 @@ input[type="color"].phc-color-wheel:focus-visible { outline: 2px solid var(--int
   gap: 8px 10px; margin: 16px 0 20px; }
 .live-panel .phc-export-readiness + .phc-export-actions { margin-top: 0; }
 .live-panel .phc-export-actions button { width: auto; }
+/* An exporter's button and its reason mark wrap together. */
+.live-panel .phc-export-action { display: inline-flex; align-items: center; gap: 10px; }
 /* A run whose exporter's file was not written: a borderless red surface with rounded corners. */
 .live-panel .phc-export-failure { display: flex; gap: 10px; margin: 0 0 12px; padding: 12px 14px;
   border-radius: var(--radius-md); background: var(--error-surface); color: var(--red); }
@@ -1267,6 +1268,11 @@ body.phc-column-resizing, body.phc-column-resizing * { cursor: col-resize !impor
 .phc-zone-findings { display: grid; gap: 4px; }
 .phc-zone-finding { margin: 0; padding: 6px 10px; border: 1px solid var(--warning-border);
   background: var(--warning-surface); color: var(--warning-ink); }
+/* A Space outside the building: its words, then Locate and the move, which wrap under them together. */
+.phc-spaces-outside { display: grid; gap: 4px; margin-top: 12px; }
+.phc-space-outside { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.phc-space-outside > span { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.phc-space-outside > div { display: flex; gap: 8px; }
 /* The shown view's tools in the controls row: its help, then what it binds there (Spaces' range-edit tools). */
 .phc-overview .phc-view-tools { display: flex; align-items: center; gap: 8px; }
 .phc-overview .phc-view-tools:empty { display: none; }

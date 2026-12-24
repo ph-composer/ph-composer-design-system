@@ -83,6 +83,16 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-24 (WUFI-Passive export, #764)
+
+Synced to `feat/issue-764-01@808c00ca` (ph-composer/ph-composer-skp#972, the Export tab's second exporter), ahead of its
+merge. `shell.css` gained one rule, `.phc-export-action`, which keeps an export button and its reason mark on one line
+when the row wraps. `features/zones/zones.css` gained the rules for a Space outside the building
+(`.phc-space-outside`, ph-composer/ph-composer-skp#961), which landed earlier without a sync. Both sections of
+`components/bundle.css` are re-copied verbatim, and `tools/check_bundle.py` reports all
+eight bundled sections the same and all 46 `base.css` `:root` properties matching tokens.json. Tokens, shared parts and
+previews unchanged.
+
 ### Sync receipt · 2026-12-17 (split walls at grade, GS-04)
 
 Synced to `feat/grade-split-gs-04@5dff5c19` (ph-composer/ph-composer-skp#852, the Split walls at grade dialog), ahead
