@@ -83,6 +83,14 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2026-12-28 (dialog messages, #1043)
+
+Synced to `fix/dialog-notice-1043@6be9e9eb` (ph-composer/ph-composer-skp#1044, a message covered by its dialog's footer),
+ahead of its merge. `overlay.css` gained `.phc-dialog-messages`, the holder that pins a dialog's messages under its
+footer, in place of the rule for a notice directly in a dialog. Its section of `components/bundle.css` is re-copied
+verbatim, and the Notice guide says where a message sits in a dialog. Tokens and previews unchanged: no preview shows a
+message in a dialog.
+
 ### Sync receipt · 2026-12-24 (WUFI-Passive export, #764)
 
 Synced to `feat/issue-764-01@808c00ca` (ph-composer/ph-composer-skp#972, the Export tab's second exporter), ahead of its
