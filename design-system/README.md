@@ -68,7 +68,7 @@ Thin, round-capped outline glyphs from the Lucide set, 16px in rows and header a
 
 ## Components
 
-Static renditions of eighteen kit parts follow, styled by the panel's own stylesheets (`components/bundle.css`) under the `phc-workspace live-panel` scope. `components/bundle.js` is only the gallery's adapter: it declares an empty `window.PhComposer` so this page's preview contract is met, and ships none of the kit. The parts: the page header, subtabs, a generic inspector, a toolbar, setting choices, the table (synthetic Zone and Face rows), the library sidebar, the notice, the record form, the Export readiness list, the floating selection bar, the column menu, choice-chip states, the app tooltip, the managed-option modal, the pill row, source cards and the outline map. They are markup only: the live kit's scripts, host actions and Undo do not run here, and hover is drawn as a fixed state where shown. Every name, value and colour in them is synthetic. The live kit is plain script under `src/ph_composer/html/`.
+Static renditions of nineteen kit parts follow, styled by the panel's own stylesheets (`components/bundle.css`) under the `phc-workspace live-panel` scope. `components/bundle.js` is only the gallery's adapter: it declares an empty `window.PhComposer` so this page's preview contract is met, and ships none of the kit. The parts: the Model name line, the page header, subtabs, a generic inspector, a toolbar, setting choices, the table (synthetic Zone and Face rows), the library sidebar, the notice, the record form, the Export readiness list, the floating selection bar, the column menu, choice-chip states, the app tooltip, the managed-option modal, the pill row, source cards and the outline map. They are markup only: the live kit's scripts, host actions and Undo do not run here, and hover is drawn as a fixed state where shown. Every name, value and colour in them is synthetic. The live kit is plain script under `src/ph_composer/html/`.
 
 ## Source and limits
 
@@ -82,6 +82,15 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Gallery adapter:** `components/bundle.js` is a six-line script with the `@ds-bundle` header, namespace `PhComposer`, no components, and `window.PhComposer = Object.freeze({ staticRenditions: true })`. It loads nothing and runs no PH-Composer code.
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
+
+### Sync receipt · 2026-12-29 (Model name line, #1054)
+
+Synced to `fix/issue-1054-panel-follows-tab@d1c21e01` (ph-composer/ph-composer-skp#1057), ahead of its merge. `shell.css`
+gained `.phc-model-line`, the line above the tabs that names the Model the panel shows, and tighter spacing for it and the
+status bar on a small panel. Its section of `components/bundle.css` is re-copied verbatim, and `tools/check_bundle.py`
+reports all eight sections the same. New part: ModelName, with a guide and a preview. Tokens unchanged.
+The comment at the top of `bundle.css` closed early, so browsers dropped the first rule, `:root`, and every preview lost
+its tokens since 2026-12-07. That is fixed.
 
 ### Sync receipt · 2026-12-28 (dialog messages, #1043)
 
