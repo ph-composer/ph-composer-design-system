@@ -83,6 +83,13 @@ Repository CSS is authoritative; this system is a reading aid and changes no shi
 - **Static frame overrides:** previews reset the workspace's full-height flex frame, and set dialogs, bubbles and tooltips to `position: relative` so they sit in the card rather than over it.
 - The panel has no dark theme and ships no font files; web pages self-host Figtree and DM Mono. The type scale, the radius scale, `page-gutter`, `control-height` and `shadow-float` are CSS variables; the other spacing and shadow tokens are descriptive aliases read out of the stylesheets.
 
+### Sync receipt · 2027-01-01 (Setup scope bands, #949)
+
+Synced to `feat/issue-949-ct-4@59ca5f67` (ph-composer/ph-composer-skp#1126), ahead of its merge. `shell.css` gained
+`.phc-setup-scope-head` for Setup's two full-width bands (**This Model** above **This computer**). Its section of
+`components/bundle.css` is re-copied verbatim, and `tools/check_bundle.py` reports `shell.css` as the same. Tokens and
+previews unchanged.
+
 ### Sync receipt · 2026-12-31 (screen-reader utility class, #1008)
 
 Synced to `fix/issue-1008-01@3275f304` (ph-composer/ph-composer-skp#1109), ahead of its merge. `base.css` gained
